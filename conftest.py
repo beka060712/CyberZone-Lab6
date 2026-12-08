@@ -9,6 +9,7 @@ from cyberzone import create_app
 
 
 def pytest_addoption(parser):
+    parser.addoption('--lab8-evidence', default=None, help='Save real HTTP request/response evidence')
     parser.addoption(
         "--screens", default=None, help="Браузер скриншоттарын сақтайтын бума"
     )

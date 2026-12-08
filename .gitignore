@@ -14,3 +14,7 @@ __pycache__/
 
 instance/
 .ruff_cache/
+.coverage
+htmlcov/
+artifacts/
+!docs/CyberZone-Lab8-Report-KK.docx

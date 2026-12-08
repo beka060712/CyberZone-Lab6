@@ -1,0 +1,37 @@
+name: CyberZone Lab 8 Quality
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: 'requirements*.txt'
+      - name: Install dependencies
+        run: |
+          python -m pip install -r requirements-lab8.txt
+          python -m playwright install --with-deps chromium
+      - name: Automated API, database, security and browser tests
+        run: |
+          mkdir -p artifacts
+          python -m pytest -v --junitxml=artifacts/pytest.xml --cov=cyberzone --cov-report=xml:artifacts/coverage.xml --lab8-evidence=artifacts/http
+      - name: Static security analysis
+        if: always()
+        run: python -m bandit -r cyberzone -f json -o artifacts/bandit.json
+      - name: Build source package
+        run: git archive --format=zip --output=artifacts/CyberZone-Lab8.zip HEAD
+      - name: Save evidence and build
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lab8-quality-evidence
+          path: artifacts/

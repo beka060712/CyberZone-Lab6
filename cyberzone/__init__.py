@@ -1,5 +1,6 @@
 import os
 import secrets
+from pathlib import Path
 from flask import (
     Flask,
     abort,
@@ -10,6 +11,7 @@ from flask import (
     request,
     session,
     url_for,
+    jsonify,
 )
 from flask.sessions import SecureCookieSessionInterface
 from .models import ROLES, STATES, local_now
@@ -34,22 +36,30 @@ def create_app(config=None):
         CLOCK=local_now,
         SESSION_COOKIE_NAME="cyberzone6",
         SESSION_COOKIE_SAMESITE="Lax",
+        SESSION_COOKIE_HTTPONLY=True,
+        DATABASE_PATH=os.getenv("CYBERZONE_DB"),
     )
     app.config.update(config or {})
     app.session_interface = ClubSessionInterface()
     repo = app.config.get("REPOSITORY")
     if repo is None:
         club = seed(app.config["CLOCK"]())
-        repo = MemoryRepository(club)
-        app.extensions["club"] = club
+        if app.config.get("TESTING") and not app.config.get("DATABASE_PATH"):
+            repo = MemoryRepository(club)
+            app.extensions["club"] = club
+        else:
+            from .sqlite_repository import SQLiteRepository
+            path = app.config.get("DATABASE_PATH") or Path(app.instance_path) / "cyberzone.sqlite3"
+            repo = SQLiteRepository(path, lambda: club)
+    app.extensions["repository"] = repo
     events = app.config.get("EVENTS")
     if events is None:
         events = Journal(app.config.get("LOG_DIR", app.instance_path))
     services = assemble(repo, lambda: app.config["CLOCK"](), events)
     app.extensions["services"] = services
-    from . import accounts, catalog, floor, player, staff
+    from . import accounts, catalog, floor, player, staff, api
 
-    for mod in (accounts, catalog, floor, player, staff):
+    for mod in (accounts, catalog, floor, player, staff, api):
         app.register_blueprint(mod.bp)
 
     @app.before_request
@@ -68,8 +78,11 @@ def create_app(config=None):
             except Missing:
                 session.pop("uid", None)
         session.setdefault("csrf", secrets.token_urlsafe(24))
-        if request.method == "POST" and not secrets.compare_digest(
-            request.form.get("_csrf", "").encode(), session["csrf"].encode()
+        api_request = request.path.startswith("/api/v1/")
+        if api_request and request.method in {"POST", "PUT", "DELETE", "PATCH"} and g.user is None and request.endpoint not in {"api8.login", "api8.register"}:
+            abort(401)
+        if request.method in {"POST", "PUT", "DELETE", "PATCH"} and not secrets.compare_digest(
+            (request.headers.get("X-CSRF-Token", "") if api_request else request.form.get("_csrf", "")).encode(), session["csrf"].encode()
         ):
             if request.endpoint == "auth.login":
                 flash(
@@ -83,6 +96,11 @@ def create_app(config=None):
     def login_cache(response):
         if request.endpoint == "auth.login":
             response.cache_control.no_store = True
+        if request.path.startswith("/api/v1/"):
+            response.cache_control.no_store = True
+        response.headers["X-Content-Type-Options"] = "nosniff"
+        response.headers["X-Frame-Options"] = "DENY"
+        response.headers["Referrer-Policy"] = "same-origin"
         return response
 
     @app.teardown_request
@@ -109,6 +127,8 @@ def create_app(config=None):
     @app.errorhandler(BusinessError)
     def business_error(err):
         g.degraded = True
+        if request.path.startswith("/api/v1/"):
+            return jsonify(error=err.code, message=str(err)), 400 if err.status == 422 else err.status
         return render_template(
             "error.html", code=err.status, message=str(err)
         ), err.status
@@ -119,6 +139,8 @@ def create_app(config=None):
         events.record(
             "ERROR", "http.request", "failed", request.endpoint or "unknown", "internal"
         )
+        if request.path.startswith("/api/v1/"):
+            return jsonify(error="internal", message="Қызметте қате болды."), 500
         return render_template(
             "error.html", code=500, message="Қызметте қате болды. Кейін қайталаңыз."
         ), 500
@@ -126,14 +148,18 @@ def create_app(config=None):
     def error_page(err):
         messages = {
             400: "Пішінді қайта ашып, әрекетті қайталаңыз.",
+            401: "Жүйеге кіріңіз.",
             403: "Бұл әрекетке рұқсатыңыз жоқ.",
             404: "Сұралған бет немесе жазба табылмады.",
             413: "Жіберілген дерек көлемі тым үлкен.",
+            405: "Бұл сұрау әдісіне рұқсат жоқ.",
         }
+        if request.path.startswith("/api/v1/"):
+            return jsonify(error=str(err.code), message=messages[err.code]), err.code
         return render_template(
             "error.html", code=err.code, message=messages[err.code]
         ), err.code
 
-    for code in (400, 403, 404, 413):
+    for code in (400, 401, 403, 404, 405, 413):
         app.register_error_handler(code, error_page)
     return app

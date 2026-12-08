@@ -16,8 +16,8 @@ class AccountService(Service):
             errors["email"] = "Поштаны name@example.kz үлгісімен енгізіңіз."
         elif any(u.email == email for u in self.repo.users.all()):
             errors["email"] = "Бұл пошта тіркелген."
-        if not 8 <= len(password) <= 128:
-            errors["password"] = "Құпиясөз 8–128 таңбадан тұруы керек."
+        if not 8 <= len(password) <= 128 or not any(c.isalpha() for c in password) or not any(c.isdigit() for c in password):
+            errors["password"] = "Құпиясөз 8–128 таңбадан тұрып, әріп пен сан қамтуы керек."  # nosec B105: validation message, not a credential
         if password != confirm:
             errors["confirm"] = "Құпиясөздер сәйкес келмейді."
         if errors:

@@ -70,7 +70,7 @@ def seats():
         "localhost",
         "127.0.0.1",
         "::1",
-        "0.0.0.0",
+        "0.0.0.0",  # nosec B104: hostname classification for QR content, not a socket bind
     }
     if selected:
         selection = dict(query, pc=selected.id)
