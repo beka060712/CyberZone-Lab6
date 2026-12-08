@@ -6,6 +6,7 @@ __pycache__/
 *.docx
 !docs/CyberZone-Lab6-Report-KK.docx
 !docs/CyberZone-Lab6-Report-UML-KK.docx
+!docs/CyberZone-Lab6-Report-Database-UML-KK.docx
 
 .env
 .env.*

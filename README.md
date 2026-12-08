@@ -6,9 +6,21 @@ CyberZone компьютер клубында ойыншы орын броньд
 
 ## Есеп және тексерілген нұсқа
 
-[Қазақ тіліндегі зертханалық есепті жүктеу (Word)](docs/CyberZone-Lab6-Report-UML-KK.docx). Есепте архитектура, UML класс диаграммасы, бизнес-логика, интерфейс суреттері, тест нәтижелері және GitHub сілтемесі берілген. [UML диаграммасы (PNG)](docs/diagrams/08-uml-classes-report.png), [векторлық нұсқа (SVG)](docs/diagrams/08-uml-classes-report.svg).
+[Қазақ тіліндегі зертханалық есепті жүктеу (Word)](docs/CyberZone-Lab6-Report-Database-UML-KK.docx). Есепте архитектура, UML класс диаграммасы, деректерді сақтау, SQLite кестелері мен жасау қадамдары, бизнес-логика, интерфейс суреттері, тест нәтижелері және GitHub сілтемесі жеке бөлімдерге бөлінген. [UML диаграммасы (PNG)](docs/diagrams/08-uml-classes-report.png), [векторлық нұсқа (SVG)](docs/diagrams/08-uml-classes-report.svg).
 
 08.12.2026 күні толық тест жинағы қайта орындалды: **80 тест сәтті өтті**, қате және өткізіп жіберілген тест жоқ. Нәтижелері: [терминал журналы](docs/verification/publish-test-run.txt) және [JUnit XML](docs/verification/publish-pytest-results.xml).
+
+## Дерекқор жасауға арналған оқу үлгісі
+
+Веб-қолданба әлі `MemoryRepository` пайдаланады. [SQL схемасы](docs/database/schema.sql) мен [Python үлгісі](docs/database/create_demo.py) — есеп үшін дайындалған жеке SQLite демонстрациясы; олар Flask қолданбасына тұрақты дерекқор адаптерін қоспайды.
+
+Тәуелділіктер орнатылғаннан кейін жоба бумасында орындаңыз:
+
+```powershell
+.\.venv\Scripts\python.exe docs/database/create_demo.py
+```
+
+Бұл команда `instance/cyberzone-demo.sqlite3` файлын жасайды. Бұрынғы файлды алмастырмайды: қайталау үшін `--output instance/cyberzone-demo-2.sqlite3` арқылы жаңа атау беріңіз. Үлгі жеті кестені, бір бронь мен екі төлемді жасайды; қалдық — 4 500 ₸. Мәліметтердің файлда сақталуы, сыртқы кілт, қайталанған төлем және транзакцияны кері қайтару тексеріледі. [Тексеру нәтижелері](docs/verification/database-demo-results.json).
 
 ## Іске қосу
 

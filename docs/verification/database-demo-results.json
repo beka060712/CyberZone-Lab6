@@ -1,0 +1,20 @@
+{
+  "sqlite_version": "3.50.4",
+  "tables": [
+    "bookings",
+    "computers",
+    "payments",
+    "receipts",
+    "tariffs",
+    "users",
+    "zones"
+  ],
+  "booking_count": 1,
+  "payment_count": 2,
+  "balance_kzt": 4500,
+  "persistence_after_reopen": true,
+  "duplicate_payment_rejected": true,
+  "foreign_key_rejected": true,
+  "transaction_rollback_verified": true,
+  "flask_database_adapter_implemented": false
+}
