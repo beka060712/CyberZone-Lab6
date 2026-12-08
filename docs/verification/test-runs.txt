@@ -1,0 +1,12 @@
+python -m pytest -q tests/unit
+........................                                                 [100%]
+24 passed in 1.81s
+
+python -m pytest -q tests/integration
+..........                                                               [100%]
+10 passed in 2.11s
+
+python -m pytest -q
+........................................................................ [ 90%]
+........                                                                 [100%]
+80 passed in 53.06s

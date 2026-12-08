@@ -1,0 +1,24 @@
+sequenceDiagram
+    actor P as Ойыншы
+    participant UI as Бронь формасы
+    participant S as BookingService
+    participant W as WalletService
+    participant R as Repository
+    participant E as Events
+    P->>UI: VIP-03, 18:00, бір сағат
+    UI->>S: create(actor, BookRequest)
+    S->>E: booking.create / begin
+    S->>R: atomic(), жабдық, тариф, броньдар, баланс
+    alt Орын бос және қаражат жеткілікті
+        S->>R: bookings.add()
+        S->>W: pay_booking(actor, id)
+        W->>R: balance(), charge(-1500)
+        W-->>S: Төлем қабылданды
+        S->>E: done
+        S-->>UI: Booking
+        UI-->>P: Жеке кабинет және төленген құн
+    else Орын бос емес
+        S->>E: rejected / overlap
+        S-->>UI: BusinessError(time)
+        UI-->>P: Басқа уақытты таңдаңыз
+    end

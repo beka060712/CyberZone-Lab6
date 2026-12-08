@@ -1,0 +1,50 @@
+classDiagram
+ direction TB
+ class User {
+   +int id
+   +str name
+   +str role
+   +str zone
+ }
+ class Computer {
+   +int id
+   +str name
+   +str zone
+   +int ram
+   +bool ready
+ }
+ class Zone {
+   +str name
+   +str description
+ }
+ class Tariff {
+   +int id
+   +str zone
+   +int minutes
+   +int price
+ }
+ class Booking {
+   +int id
+   +int user_id
+   +int pc_id
+   +int tariff_id
+   +datetime start
+   +datetime end
+   +int cost
+   +str state
+   +blocks(start,end,now) bool
+ }
+ class Payment {
+   +int id
+   +int user_id
+   +int amount
+   +datetime at
+   +booking_id
+ }
+ Zone "1" --> "0..*" Computer : орналасуы
+ Zone "1" --> "0..*" Tariff : бағасы
+ User "1" --> "0..*" Booking : броньдайды
+ Computer "1" --> "0..*" Booking : орын
+ Tariff "1" --> "0..*" Booking : таңдау
+ User "1" --> "0..*" Payment : әмиян
+ Booking "0..1" <-- "0..1" Payment : төлем

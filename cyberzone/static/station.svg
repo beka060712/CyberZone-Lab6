@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 316" fill="none" stroke-width="1.4">
+  <defs>
+    <radialGradient id="silk"><stop stop-color="#263d58" stop-opacity=".67"/><stop offset="1" stop-color="#0e1218" stop-opacity="0"/></radialGradient>
+    <linearGradient id="glass" x2=".85" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#1a3353"/><stop offset=".55" stop-color="#102339"/><stop offset="1" stop-color="#090f17"/></linearGradient>
+    <g id="fan" stroke-width=".48" fill="none"><circle r="6.2" fill="#0a111a" stroke="#536b87"/><circle r="5.1" stroke="#409bfe"/><circle r="1.45" fill="#567491" stroke="#7594b8"/><path d="M0-2C2-6 5-4 4-3M2 0C6 2 4 5 3 4M0 2C-2 6-5 4-4 3M-2 0C-6-2-4-5-3-4" stroke="#547797"/></g>
+    <path id="key" d="M0 0h3.1v2.25H0z" fill="#263442" stroke="#8a9bb2" stroke-width=".24"/>
+  </defs>
+  <ellipse cx="309" cy="176" rx="313" ry="143" fill="url(#silk)"/>
+  <path d="M176.5 101.7L-44.9 211.86 M210 108.2L-11.4 218.36 M243.5 114.7L22.1 224.86 M277 121.2L55.6 231.36 M310.5 127.7L89.1 237.86 M344 134.2L122.6 244.36 M377.5 140.7L156.1 250.86 M411 147.2L189.6 257.36 M444.5 153.7L223.1 263.86 M478 160.2L256.6 270.36 M511.5 166.7L290.1 276.86 M545 173.2L323.6 283.36 M578.5 179.7L357.1 289.86 M612 186.2L390.6 296.36 M645.5 192.7L424.1 302.86 M679 199.2L457.6 309.36 M712.5 205.7L491.1 315.86 M176.5 101.7L712.5 205.7 M156 111.9L692 215.9 M135.5 122.1L671.5 226.1 M115 132.3L651 236.3 M94.5 142.5L630.5 246.5 M74 152.7L610 256.7 M53.5 162.9L589.5 266.9 M33 173.1L569 277.1 M12.5 183.3L548.5 287.3 M-8 193.5L528 297.5 M-28.5 203.7L507.5 307.7" stroke="#2e4865" opacity=".37" stroke-width=".6"/>
+  <polygon points="268.5,179.47 348.9,195.07 324.3,207.31 243.9,191.71" fill="#1c2430" stroke="#62768e" stroke-linejoin="round"/>
+<polygon points="243.9,191.71 324.3,207.31 324.3,211.19 243.9,195.59" fill="#2a374a" stroke="#62768e" stroke-linejoin="round"/>
+<polygon points="324.3,207.31 348.9,195.07 348.9,198.95 324.3,211.19" fill="#111923" stroke="#62768e" stroke-linejoin="round"/>
+  <polygon points="294.55,153.16 311.3,156.41 305.15,159.47 288.4,156.22" fill="#1c2430" stroke="#62768e" stroke-linejoin="round"/>
+<polygon points="288.4,156.22 305.15,159.47 305.15,193.67 288.4,190.42" fill="#2a374a" stroke="#62768e" stroke-linejoin="round"/>
+<polygon points="305.15,159.47 311.3,156.41 311.3,190.61 305.15,193.67" fill="#111923" stroke="#62768e" stroke-linejoin="round"/>
+  <polygon points="168.55,38.25 426.5,88.3 422.4,90.34 164.45,40.29" fill="#4a5768" stroke="#62768e" stroke-linejoin="round"/>
+<polygon points="164.45,40.29 422.4,90.34 422.4,188.38 164.45,138.33" fill="#1b232d" stroke="#62768e" stroke-linejoin="round"/>
+<polygon points="422.4,90.34 426.5,88.3 426.5,186.34 422.4,188.38" fill="#303d50" stroke="#62768e" stroke-linejoin="round"/>
+  <polygon points="171.05,132.84 415.6,180.29 415.6,93.65 171.05,46.2" fill="url(#glass)" stroke="#364758" stroke-linejoin="round"/>
+  <g transform="matrix(3.35 .65 0 -2.28 170.94 132.89)">
+    <path d="M0 3L51 38M8 0L64 38M27 0L73 31" stroke="#42648c" stroke-width=".34"/>
+    <path d="M15 9L29 29H47L43 23H32L22 9Z" fill="#e3edf9"/>
+    <path d="M53 29L39 9H22L26 15H37L47 29Z" fill="#449aff"/>
+    <path d="M5 34h8m-8-1.5h4m55-29h4" stroke="#93a9c2" stroke-width=".55"/>
+  </g>
+  <polygon points="483.3,94.57 540.25,105.62 486.95,132.14 430,121.09" fill="#344356" stroke="#62768e" stroke-linejoin="round"/>
+<polygon points="430,121.09 486.95,132.14 486.95,248.42 430,237.37" fill="#202c3c" stroke="#62768e" stroke-linejoin="round"/>
+<polygon points="486.95,132.14 540.25,105.62 540.25,221.9 486.95,248.42" fill="#141d29" stroke="#62768e" stroke-linejoin="round"/>
+  <g transform="matrix(3.35 .65 0 -2.28 458.27 243)">
+    <use href="#fan" y="12"/><use href="#fan" y="26"/><use href="#fan" y="40"/>
+    <path d="M-5 48h4m1 0h2" stroke="#7e9ec4" stroke-width=".7"/>
+  </g>
+  <polygon points="148.95,189.62 319.8,222.77 291.1,237.05 120.25,203.9" fill="#293443" stroke="#62768e" stroke-linejoin="round"/>
+<polygon points="120.25,203.9 291.1,237.05 291.1,241.61 120.25,208.46" fill="#16212b" stroke="#62768e" stroke-linejoin="round"/>
+<polygon points="291.1,237.05 319.8,222.77 319.8,227.33 291.1,241.61" fill="#101923" stroke="#62768e" stroke-linejoin="round"/>
+  <g transform="matrix(3.35 .65 -2.05 1.02 151.85 191.43)">
+    <g transform="translate(0 0)"><use href="#key" x="0"/><use href="#key" x="4"/><use href="#key" x="8"/><use href="#key" x="12"/><use href="#key" x="16"/><use href="#key" x="20"/><use href="#key" x="24"/><use href="#key" x="28"/><use href="#key" x="32"/><use href="#key" x="36"/><use href="#key" x="40"/><use href="#key" x="44"/></g>
+    <g transform="translate(0.45 3.1)"><use href="#key" x="0"/><use href="#key" x="4"/><use href="#key" x="8"/><use href="#key" x="12"/><use href="#key" x="16"/><use href="#key" x="20"/><use href="#key" x="24"/><use href="#key" x="28"/><use href="#key" x="32"/><use href="#key" x="36"/><use href="#key" x="40"/><use href="#key" x="44"/></g>
+    <g transform="translate(0.9 6.2)"><use href="#key" x="0"/><use href="#key" x="4"/><use href="#key" x="8"/><use href="#key" x="12"/><use href="#key" x="16"/><use href="#key" x="20"/><use href="#key" x="24"/><use href="#key" x="28"/><use href="#key" x="32"/><use href="#key" x="36"/><use href="#key" x="40"/><use href="#key" x="44"/></g>
+    <path d="M1.4 9.3h6v2H1.4zm8 0h22v2h-22zm24 0h5v2h-5zm7 0h5v2h-5z" fill="#314b66" stroke="#89a4c4" stroke-width=".24"/>
+  </g>
+  <g transform="matrix(3.35 .65 -2.05 1.02 348.25 243.33)"><rect x="-3" y="-5" width="7" height="12" rx="3.4" fill="#263647" stroke="#8194ad" stroke-width=".5"/><path d="M.5-4V.5" stroke="#4d9eff" stroke-width=".85"/></g>
+  <g stroke="#6c89aa" stroke-width="1" opacity=".7"><path d="M128 66h-17l-12 12H61M509 218h24l11-11h32"/><circle cx="128" cy="66" r="2.3"/><circle cx="509" cy="218" r="2.3"/></g>
+</svg>

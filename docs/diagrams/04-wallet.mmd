@@ -1,0 +1,15 @@
+sequenceDiagram
+    actor P as Ойыншы
+    participant UI as Жеке кабинет
+    participant W as WalletService
+    participant R as Repository
+    P->>UI: Сома және форманың бірегей кілті
+    UI->>W: top_up(actor, amount, receipt)
+    W->>R: atomic(), use_receipt()
+    alt Бірінші өтінім
+        W->>R: charge(+amount)
+        W-->>UI: True
+    else Сол өтінім қайталанды
+        W-->>UI: False
+    end
+    UI-->>P: Теңгерім және төлем тарихы

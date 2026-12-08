@@ -1,0 +1,1 @@
+{% extends "base.html" %}{% block title %}Қате {{ code }}{% endblock %}{% block body %}{{ ui.heading('CYBERZONE / '+code|string,'Сұрауды орындау мүмкін болмады',message) }}{{ ui.link('Басты бетке қайту',url_for('catalog.home'),'primary') }}{% endblock %}

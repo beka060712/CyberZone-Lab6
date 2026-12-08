@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block page_styles %}<link rel="stylesheet" href="{{ url_for('static',filename='floor.css') }}">{% endblock %}
+{% block title %}Клуб және бронь{% endblock %}
+{% block body %}
+<div class="club-profile" data-live-url="{{ url_for('floor.live') }}">
+  <section class="profile-hero">
+    <div class="club-sign">
+      <img src="{{ url_for('static',filename='mark.svg') }}" alt="" width="68" height="68">
+      <span class="eyebrow">КОМПЬЮТЕР КЛУБЫ</span>
+      <h1>CyberZone</h1>
+      <p><span class="live-chip"><i aria-hidden="true"></i> КЛУБ ҚАЗІР</span><time data-live="time">{{ live.time }}</time> · UTC+5</p>
+    </div>
+    <div class="club-book-panel">
+      <h2>Орынды броньдау</h2>
+      <p>Аймақты таңдаңыз. Келесі қадамда сеанс уақытын көрсетесіз.</p>
+      <div class="profile-zones" aria-label="Бронь аймағы">
+        {% for name,row in live.zones.items() %}
+          <a href="{{ url_for('catalog.club_profile',zone=name) }}" {% if name==zone %}aria-current="true"{% endif %}>
+            <span>{{ name }}</span><strong data-zone-free="{{ name }}">{{ row.free }}</strong> <small>бос</small>
+          </a>
+        {% endfor %}
+      </div>
+      <div class="profile-total"><span>Клубтағы бос орындар</span><b><span data-live="free">{{ live.free }}</span> / <span data-live="total">{{ live.total }}</span></b></div>
+      <div class="profile-price"><span>{{ station.name if station else zone }} тарифі</span><b>{{ hourly[zone]|money }} / сағ</b></div>
+      <a class="book-cta" href="{{ url_for('floor.seats',zone=zone,station=station.id if station else none) }}">Орынды броньдау <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+  <section class="profile-about">
+    <div>
+      <span class="eyebrow">01 / КЛУБ ТУРАЛЫ</span><h2>CyberZone клубы</h2>
+      <p>Standard аймағы күнделікті ойынға, VIP өнімділігі жоғары компьютер іздейтіндерге, ал Bootcamp командамен бірге жаттығуға арналған.</p>
+      <p>Орынды бір немесе үш сағатқа алуға болады. Зал картасында компьютерді таңдап, нақты уақыт пен төлем сомасын тексеріңіз.</p>
+    </div>
+    <div class="club-metrics">
+      <div><b data-live="total">{{ live.total }}</b><span>Компьютер саны</span></div>
+      <div><b><span data-live="load">{{ live.load }}</span>%</b><span>Жұмыс істейтін орындардың қазіргі жүктемесі</span></div>
+      <div><strong>VIP</strong><span>Жеке ойынға</span></div>
+      <div><strong>Bootcamp</strong><span>Командалық ойынға</span></div>
+    </div>
+  </section>
+  <section class="profile-tariffs">
+    <span class="eyebrow">02 / ТАРИФТЕР</span><h2>Өзіңізге лайық аймақты таңдаңыз</h2>
+    <p>Баға бір сағатқа көрсетілген. Бос орын саны әр 30 секунд сайын жаңарады.</p>
+    <div class="rate-grid">
+      {% for name,row in live.zones.items() %}
+        <article class="rate-card"><h3>{{ name }}</h3><p><b>{{ '{:,}'.format(hourly[name]).replace(',',' ') }}</b> ₸ / сағ</p>
+          <span class="rate-available"><span data-zone-free="{{ name }}">{{ row.free }}</span> / <span data-zone-total="{{ name }}">{{ row.total }}</span> орын бос</span>
+          <a class="book-cta" href="{{ url_for('floor.seats',zone=name) }}" aria-label="{{ name }} аймағына бронь жасау">Бронь жасау <span aria-hidden="true">→</span></a>
+        </article>
+      {% endfor %}
+    </div>
+  </section>
+</div>
+<script defer src="{{ url_for('static',filename='floor.js') }}"></script>
+{% endblock %}

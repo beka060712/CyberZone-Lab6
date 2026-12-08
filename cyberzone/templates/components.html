@@ -1,0 +1,29 @@
+{% macro pc_photo(pc, size='card') -%}
+  {% set tier = 'ultra' if pc.ram >= 64 else ('pro' if pc.ram >= 32 else 'core') %}
+  <img class="pc-photo pc-photo-{{ size }}" src="{{ url_for('static', filename='photos/pc-' ~ tier ~ '-' ~ (1 if pc.id % 2 else 2) ~ '.webp') }}"
+       alt="{{ pc.name }} · {{ pc.ram }} ГБ санатындағы компьютер үлгісі" loading="{{ 'eager' if size=='detail' else 'lazy' }}" decoding="async" width="800" height="480">
+{%- endmacro %}
+{% macro csrf() %}
+  <input type="hidden" name="_csrf" value="{{ session.csrf }}">
+{% endmacro %}
+{% macro button(label, style='primary') %}<button class="btn {{ style }}"
+                                                  type="submit">{{ label }}</button>{% endmacro %}
+{% macro link(label, url, style='soft') %}<a class="btn {{ style }}" href="{{ url }}">{{ label }}</a>{% endmacro %}
+{% macro field(name, label, type='text', value='', required=true, errors={}, attrs='') %}
+  <label class="field"><span>{{ label }}{% if required %} <small>*</small>{% endif %}</span>
+    <input type="{{ type }}"
+           name="{{ name }}"
+           {% if type != 'password' %}value="{{ value }}"{% endif %}
+           {% if required %}required{% endif %}
+           {% if errors.get(name) %}aria-invalid="true" aria-describedby="e-{{ name }}"{% endif %}
+           {{ attrs|safe }}>{{ err(name,errors) }}</label>{% endmacro %}
+  {% macro err(name,errors) %}{% if errors.get(name) %}<span class="invalid"
+                                                             id="e-{{ name }}">{{ errors[name] }}</span>{% endif %}{% endmacro %}
+  {% macro zone_select(value, blank='Барлық аймақ') %}<select name="zone" aria-label="Аймақ">{% if blank %}<option value="">{{ blank }}</option>{% endif %}{% for z in club.zones %}<option {% if z == value %}selected{% endif %}>{{ z }}</option>{% endfor %}</select>{% endmacro %}
+  {% macro heading(kicker,title,desc='') %}<header class="pagehead"><div class="eyebrow">{{ kicker }}</div><h1>{{ title }}</h1>{% if desc %}<p>{{ desc }}</p>{% endif %}</header>{% endmacro %}
+  {% macro badge(text,tone='neutral') %}<span class="badge {{ tone }}"><i aria-hidden="true"></i>{{ text }}</span>{% endmacro %}
+  {% macro notice(message,kind='info') %}<div class="notice {{ kind }}"
+                                              role="{{ 'alert' if kind in ('error','warning') else 'status' }}"><span>{{ message }}</span><button type="button" data-dismiss aria-label="Хабарламаны жабу">×</button></div>{% endmacro %}
+  {% macro stat(name,value,sub='') %}<div class="stat"><span>{{ name }}</span><strong>{{ value }}</strong><small>{{ sub }}</small></div>{% endmacro %}
+  {% macro bookings_table(rows,admin=false) %}{% if rows %}<div class="tablewrap"><table><thead><tr><th>Компьютер</th><th>Басталуы</th><th>Құны</th><th>Күйі</th>{% if admin %}<th>Клиент / Әрекет</th>{% endif %}</tr></thead><tbody>{% for b in rows %}<tr><td><a href="{{ url_for('player.details',booking_id=b.id) }}">{{ club.pcs[b.pc_id].name }}</a></td><td>{{ b.start|stamp }}</td><td>{{ b.cost|money }}</td><td>{{ badge(states[b.state], 'green' if b.state in ('active','confirmed') else 'neutral') }}</td>{% if admin %}<td>{{ club.users[b.user_id].name }}{% set act = {'waiting':('confirm','Растау'),'confirmed':('start','Бастау'),'active':('finish','Аяқтау')}.get(b.state) %}{% if act %}<form method="post"
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    action="{{ url_for('staff.session_action',booking_id=b.id,action=act[0]) }}">{{ csrf() }}{{ button(act[1],'small') }}</form>{% endif %}</td>{% endif %}</tr>{% endfor %}</tbody></table></div>{% else %}<p class="empty">Бронь табылмады.</p>{% endif %}{% endmacro %}

@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block page_styles %}<link rel="stylesheet" href="{{ url_for('static',filename='floor.css') }}">{% endblock %}
+{% block title %}Басты бет{% endblock %}
+{% block body %}
+<div class="club-home" data-live-url="{{ url_for('floor.live') }}">
+  <section class="lobby-hero">
+    <div class="lobby-copy">
+      <div class="live-chip"><i aria-hidden="true"></i> КЛУБ ҚАЗІР <span> / </span> <time data-live="time">{{ live.time }}</time></div>
+      <h1>Ойнайтын<br><em>бос орныңды</em><br><strong>тап.</strong></h1>
+      <p>Standard, VIP немесе Bootcamp. Қай компьютер бос екенін көріп, өз уақытыңа бронь жаса.</p>
+      <form class="lobby-search" action="{{ url_for('catalog.computers') }}">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10" cy="10" r="6.6"/><path d="m15 15 6 6"/></svg>
+        <input type="hidden" name="zone" value="">
+        <input aria-label="Компьютерді атауымен іздеу" type="search" name="q" placeholder="Компьютер атауы, мысалы VIP-03">
+        <button class="btn primary" type="submit">Табу</button>
+      </form>
+      <nav class="quick-filters" aria-label="Жылдам таңдау">
+        {% for name,row in live.zones.items() %}
+          <a href="{{ url_for('floor.seats',zone=name) }}" aria-label="{{ name }} аймағындағы бос орындарды көру">{{ name }} <b data-zone-free="{{ name }}">{{ row.free }}</b></a>
+        {% endfor %}
+        <a href="{{ url_for('catalog.computers',zone='',max_price=1500) }}">1 500 ₸/сағ дейін</a>
+      </nav>
+    </div>
+    <div class="phone-stage">
+      <div class="float-stat float-players"><span>ҚАЗІР ОЙНАП ЖАТЫР</span><b data-live="playing">{{ live.playing }}</b><small>белсенді сеанс</small></div>
+      <div class="phone-shell">
+        <div class="phone-display">
+          <div class="phone-status"><time data-live="time">{{ live.time }}</time><i aria-hidden="true"></i><span aria-hidden="true">▮▮▮ ▰</span></div>
+          <span class="phone-brand">CYBERZONE</span><h2>Клубтағы орындар</h2>
+          <div class="phone-sub">Аймақты таңдаңыз <span>Қазір</span></div>
+          <div class="phone-list">
+            {% for name, row in live.zones.items() %}
+              <a class="phone-row" href="{{ url_for('floor.seats',zone=name) }}"><span>{{ name }}<small data-zone-example="{{ name }}">{{ "Бос · " + row.example if row.example else "Бос орын жоқ" }}</small></span><b><span data-zone-free="{{ name }}">{{ row.free }}</span>/<span data-zone-total="{{ name }}">{{ row.total }}</span><small>бос орын</small></b></a>
+            {% endfor %}
+          </div>
+          <a class="phone-action" href="{{ url_for('floor.seats') }}">Орын таңдау <span>↗</span></a>
+          <div class="home-indicator" aria-hidden="true"></div>
+        </div>
+      </div>
+      <div class="float-stat float-free"><span>КЛУБ БОЙЫНША</span><b><strong data-live="free">{{ live.free }}</strong><small> / <span data-live="total">{{ live.total }}</span></small></b><small>компьютер бос</small></div>
+    </div>
+  </section>
+  <section id="zones" class="zone-section">
+    <div class="zone-heading"><div><div class="eyebrow">01 / ОЙЫН АЙМАҚТАРЫ</div><h2>Қазір қайда <em>орын бар?</em></h2></div><p>Бос орын саны әр 30 секунд сайын жаңарады. Аймақты ашып, өз уақытыңызды тексеріңіз.</p></div>
+    <div class="hall-grid">
+      {% for z in club.zones.values() %}
+      <article class="hall zone hall-{{ z.name|lower }}">
+        <a class="hall-link" href="{{ url_for('catalog.club_profile',zone=z.name) }}" aria-label="{{ z.name }} аймағындағы бос компьютерлер">
+          <span class="hall-top"><span class="live-chip"><i></i><span data-zone-free="{{ z.name }}">{{ live.zones[z.name].free }}</span> БОС</span><span class="hall-id">CZ / 0{{ loop.index }}</span></span>
+          <div class="hall-info"><small>ОЙЫН АЙМАҒЫ</small><h3>{{ z.name }}</h3><p>{{ z.description }}</p>
+            <div class="hall-metric"><b data-zone-free="{{ z.name }}">{{ live.zones[z.name].free }}</b><span>/ <span data-zone-total="{{ z.name }}">{{ live.zones[z.name].total }}</span></span><i aria-hidden="true">↗</i></div>
+            <div class="hall-rate">Бос орын · {{ hourly[z.name]|money }} / сағ</div>
+          </div>
+        </a>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+  <section class="strip"><b>Үш сағаттық пакет</b><span>Аймақты ашып, бір және үш сағаттық тарифтің құнын салыстырыңыз.</span></section>
+</div>
+<script defer src="{{ url_for('static',filename='floor.js') }}"></script>
+{% endblock %}

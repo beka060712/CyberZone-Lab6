@@ -1,0 +1,12 @@
+sequenceDiagram
+    actor B as Басшы
+    participant UI as Dashboard
+    participant Q as QueryService
+    participant R as Repository
+    B->>UI: VIP, күндік есеп
+    UI->>Q: dashboard(actor, day, VIP)
+    Q->>R: Жабдық және аяқталған броньдар
+    R-->>Q: ДК, аяқталу уақыты және бронь құны
+    Q->>Q: Түсімді қосу және жүктемені есептеу
+    Q-->>UI: day, month, loads, sessions
+    UI-->>B: Таңдалған аймақтың көрсеткіштері

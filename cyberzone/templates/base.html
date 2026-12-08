@@ -1,0 +1,53 @@
+{% import "components.html" as ui with context %}
+<!doctype html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0d12">
+  <title>{% block title %}Клуб порталы{% endblock %} · CyberZone</title>
+  <link rel="icon" href="{{ url_for('static', filename='mark.svg') }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ url_for('static', filename='club.css') }}">
+  {% block page_styles %}{% endblock %}
+  <script defer src="{{ url_for('static',filename='club.js') }}"></script>
+</head>
+<body>
+  <a class="skip" href="#content">Мазмұнға өту</a>
+  <header class="mast">
+    <div class="top">
+      <a class="brand" href="{{ url_for('catalog.home') }}" aria-label="CyberZone">
+        <img src="{{ url_for('static',filename='mark.svg') }}" alt="" width="34" height="34">CyberZone
+      </a>
+      {% set nav = [('catalog.home','Басты бет'),('catalog.computers','Компьютерлер'),('floor.seats','Бос орындар')] %}
+      {% if not g.user or g.user.role == 'player' %}{% set nav = nav + [('catalog.club_profile','Бронь жасау')] %}{% endif %}
+      {% if g.user and g.user.role == 'player' %}
+        {% set nav = nav + [('player.account','Жеке кабинет'),('auth.settings','Баптаулар')] %}
+      {% elif g.user and g.user.role == 'admin' %}
+        {% set nav = nav + [('staff.desk','Әкімші үстелі')] %}
+      {% elif g.user and g.user.role == 'boss' %}
+        {% set nav = nav + [('staff.dashboard','Басшы панелі')] %}
+      {% endif %}
+      <nav class="mainnav" aria-label="Негізгі мәзір">
+        {% for endpoint,label in nav %}
+          <a href="{{ url_for(endpoint) }}" {% if request.endpoint == endpoint %}aria-current="page"{% endif %}>{{ label }}</a>
+        {% endfor %}
+      </nav>
+      <div class="identity">
+        {% if g.user %}
+          <span class="user-name">{{ g.user.name }} <small>{{ roles[g.user.role] }}</small></span>
+          <form method="post" action="{{ url_for('auth.logout') }}">{{ ui.csrf() }}<button class="navbtn">Шығу</button></form>
+        {% else %}
+          <a class="join" href="{{ url_for('auth.register') }}">Тіркелу</a>
+          <a class="navbtn" href="{{ url_for('auth.login') }}">Кіру <span aria-hidden="true">↗</span></a>
+        {% endif %}
+      </div>
+    </div>
+  </header>
+  <main id="content">
+    {% for cat,msg in get_flashed_messages(with_categories=true) %}{{ ui.notice(msg,cat) }}{% endfor %}
+    {% if errors %}{{ ui.notice('Белгіленген өрістерді тексеріңіз.', 'error') }}{% endif %}
+    {% block body %}{% endblock %}
+    <footer><b>CyberZone</b><span>Компьютер клубы &nbsp; / &nbsp; UTC+5</span></footer>
+  </main>
+</body>
+</html>

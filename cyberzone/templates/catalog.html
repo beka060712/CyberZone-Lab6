@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Компьютерлер{% endblock %}
+{% block body %}
+<div class="catalog-lead">
+  {{ ui.heading('КЛУБ / КАТАЛОГ','Компьютерлер','Аймақты таңдаңыз, жабдықты салыстырыңыз және сеансқа орын броньдаңыз.') }}
+  <div class="inventory catalog-inventory">
+    <div><b>{{ club.pcs|length }}</b><small>барлық компьютер</small></div>
+    <div><b>{{ club.pcs.values() | selectattr('ready') | list | length }}</b><small>жұмыс істейді</small></div>
+  </div>
+</div>
+<form class="filters panel" method="get">
+  <div class="filter-top">
+    <label class="search-field"><span>Атауы бойынша іздеу</span>
+      <span class="search-box"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg>
+      <input type="search" name="q" value="{{ request.args.get('q','') }}" placeholder="Мысалы, VIP-03"></span>
+    </label>
+    <label>Аймақ{{ ui.zone_select(zone) }}</label>
+    <div class="actions">{{ ui.button('Іздеу') }}{{ ui.link('Тазарту',url_for('catalog.computers',zone='')) }}</div>
+  </div>
+  <details class="filter-more" open>
+    <summary>Қосымша сүзгілер</summary>
+    <div class="filter-grid">
+      <label>Жабдық күйі<select name="state">{% for k,t in [('','Барлығы'),('ready','Жұмыс істейді'),('repair','Жөндеуде')] %}<option value="{{ k }}" {% if request.args.get('state') == k %}selected{% endif %}>{{ t }}</option>{% endfor %}</select></label>
+      <label>Сұрыптау<select name="sort"><option value="name">Атау</option><option value="ram" {% if request.args.get('sort') == 'ram' %}selected{% endif %}>Жедел жад</option></select></label>
+      <label>Бағыты<select name="direction"><option value="asc">Өсу ретімен</option><option value="desc" {% if request.args.get('direction') == 'desc' %}selected{% endif %}>Кему ретімен</option></select></label>
+      <label>Сағаттық баға<select name="max_price"><option value="">Барлығы</option>
+        {% for price in ([1500] + (hourly.values()|list) + ([ceiling] if ceiling is not none else [])) | unique | sort %}
+          <option value="{{ price }}" {% if ceiling==price %}selected{% endif %}>{{ price|money }} дейін</option>{% endfor %}</select></label>
+      <label>Ең аз жад · <output id="ram-out">{{ request.args.get('memory',0) }}</output> ГБ<input type="range" min="0" max="64" step="4" name="memory" value="{{ request.args.get('memory',0) }}"></label>
+    </div>
+  </details>
+</form>
+<section id="results" aria-live="polite" aria-atomic="false">
+  <div class="result-title"><h2>{{ rows|length }} компьютер</h2><span>{{ zone if zone else 'Барлық аймақ' }}</span></div>
+  <div class="cards pc-grid">
+    {% for p in rows %}
+    <article class="card pc">
+      {{ ui.pc_photo(p) }}
+      <div class="cardtop"><span class="index">{{ p.zone }}</span>{{ ui.badge('Жұмыс істейді' if p.ready else 'Жөндеуде','green' if p.ready else 'amber') }}</div>
+      <h2>{{ p.name }}</h2>
+      <div class="pc-spec"><span class="monitor-symbol" aria-hidden="true"></span>{{ p.ram }} ГБ жедел жад</div>
+      <div class="pc-bottom"><a href="{{ url_for('catalog.detail',pc_id=p.id) }}">Толығырақ <span aria-hidden="true">↗</span></a>
+        {% if p.ready and (not g.user or g.user.role == 'player') %}<a class="reserve-link" href="{{ url_for('catalog.club_profile',station=p.id) }}">Броньдау →</a>{% endif %}
+      </div>
+    </article>
+    {% else %}<p class="empty">Компьютер табылмады. Іздеу шарттарын өзгертіңіз.</p>{% endfor %}
+  </div>
+</section>
+{% endblock %}

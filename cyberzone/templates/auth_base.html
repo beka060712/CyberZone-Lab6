@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block page_styles %}
+  <link rel="stylesheet" href="{{ url_for('static', filename='auth.css') }}">
+{% endblock %}
+{% block body %}
+{% set zone = 'Bootcamp' if signing_up else 'VIP' %}
+{% set photo = 'photos/bootcamp-room.webp' if signing_up else 'vip-room.webp' %}
+{% set hourly = club.tariffs.values() | selectattr('zone', 'equalto', zone) | selectattr('minutes', 'equalto', 60) | first %}
+<section class="access-card" aria-labelledby="access-title">
+  <aside class="access-scene" aria-label="{{ zone }} ойын аймағы">
+    <img class="access-image" src="{{ url_for('static', filename=photo) }}" alt="">
+    <div class="access-brand"><img src="{{ url_for('static',filename='mark.svg') }}" width="27" height="27" alt="">CyberZone</div>
+    <div class="access-caption">
+      <span class="scene-label">ОЙЫН АЙМАҒЫ</span>
+      <h2>{{ zone }}</h2>
+      <div class="scene-facts"><span>{{ club.pcs.values() | selectattr('zone', 'equalto', zone) | list | length }} компьютер</span>
+        {% if hourly %}<span>{{ hourly.price|money }} / сағ</span>{% endif %}
+      </div>
+    </div>
+  </aside>
+  <div class="access-body">
+    <nav class="access-switch" aria-label="Аккаунтқа өту">
+      <a href="{{ url_for('auth.login') }}"{% if not signing_up %} aria-current="page"{% endif %}>Кіру</a>
+      <a href="{{ url_for('auth.register') }}"{% if signing_up %} aria-current="page"{% endif %}>Тіркелу</a>
+    </nav>
+    <header class="access-heading">
+      <h1 id="access-title">{{ 'Аккаунт ашу' if signing_up else 'Қайта қош келдіңіз!' }}</h1>
+      <p>{{ 'Ойыншы ретінде тіркеліп, клубтан орын броньдаңыз.' if signing_up else 'Броньдарыңыз бен теңгеріміңізді көру үшін кіріңіз.' }}</p>
+    </header>
+    <form class="access-form" method="post" novalidate{% if signing_up %} data-guard{% endif %}>
+      {{ ui.csrf() }}
+      {% if signing_up %}
+        {{ ui.field('name','Атыңыз','text',form.get('name',''),errors=errors,attrs='autocomplete="given-name" placeholder="Атыңызды енгізіңіз" maxlength="60"') }}
+      {% endif %}
+      {{ ui.field('email','Электрондық пошта','email',form.get('email',''),errors=errors,attrs='autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="name@example.kz"') }}
+      {{ ui.field('password','Құпиясөз','password',errors=errors,attrs='autocomplete="new-password" placeholder="8–128 таңба"' if signing_up else 'autocomplete="current-password" placeholder="Құпиясөзіңізді енгізіңіз"') }}
+      {% if signing_up %}
+        {{ ui.field('confirm','Құпиясөзді қайталаңыз','password',errors=errors,attrs='autocomplete="new-password" placeholder="Құпиясөзді қайта енгізіңіз"') }}
+      {% endif %}
+      <label class="access-reveal" hidden><input type="checkbox"> Құпиясөзді көрсету</label>
+      <button class="access-submit" type="submit">{{ 'Тіркелу' if signing_up else 'Кіру' }} <span aria-hidden="true">→</span></button>
+    </form>
+    {% if signing_up %}
+      <p class="access-note">Жаңа аккаунттың бастапқы теңгерімі <b>0 ₸</b>.</p>
+    {% else %}
+      <details class="access-demo"><summary>Сынақ аккаунттары</summary>
+        <dl><div><dt>Ойыншы</dt><dd>player@club.test</dd></div><div><dt>Әкімші</dt><dd>admin@club.test</dd></div><div><dt>Басшы</dt><dd>boss@club.test</dd></div><div><dt>Ортақ құпиясөз</dt><dd>CyberZone5!</dd></div></dl>
+      </details>
+    {% endif %}
+  </div>
+</section>
+<script defer src="{{ url_for('static',filename='auth.js') }}"></script>
+{% endblock %}

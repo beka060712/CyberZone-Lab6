@@ -1,0 +1,13 @@
+flowchart TB
+    F["create_app · конфигурация"]
+    U["Presentation · Flask, Jinja2"]
+    S["Business · бес сервис"]
+    P["ports · Repository, Records, Events"]
+    M["MemoryRepository · жадтағы коллекциялар"]
+    L["Journal · айналымды файл"]
+    F -->|assemble| S
+    F -->|құрады| M & L
+    U -->|сервис контракттары| S
+    S -->|типтік тәуелділік| P
+    M & L -. орындайды .-> P
+    S --> D["Domain · алты модель және DTO"]

@@ -1,0 +1,14 @@
+flowchart TB
+    UI["Flask маршруттары және Jinja2"]
+    S["Services · тәуелділіктер жинағы"]
+    UI --> S
+    S --> A["AccountService · аккаунт"]
+    S --> B["BookingService · бронь және сеанс"]
+    S --> W["WalletService · теңгерім"]
+    S --> C["StockService · жабдық және тариф"]
+    S --> Q["QueryService · іздеу және есеп"]
+    B -->|Billing| W
+    A & B & W & C & Q --> R["Repository · оқу және жазу"]
+    A & B & W & C & Q --> E["Events · операция журналы"]
+    M["MemoryRepository"] -. іске асырады .-> R
+    J["Journal"] -. іске асырады .-> E

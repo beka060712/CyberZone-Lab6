@@ -1,0 +1,15 @@
+sequenceDiagram
+    actor A as Әкімші
+    participant UI as Әкімші үстелі
+    participant S as BookingService
+    participant R as Repository
+    A->>UI: Сеансты бастау
+    UI->>S: change_state(actor, id, start)
+    S->>R: Бронь және осы ДК сеанстары
+    alt Расталған және уақыт келді
+        S->>R: state=active, started=now
+        S-->>UI: Жаңартылған бронь
+    else Уақыт ерте немесе күй жарамсыз
+        S-->>UI: transition қатесі
+    end
+    UI-->>A: Сеанс күйі және хабарлама

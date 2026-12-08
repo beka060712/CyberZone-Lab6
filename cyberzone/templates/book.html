@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Бронь жасау{% endblock %}
+{% block body %}
+{{ ui.heading('ОЙЫНШЫ / ЖАҢА БРОНЬ','Орынды броньдау','Клубтың жергілікті уақытымен компьютер мен тарифті таңдаңыз.') }}
+<form data-guard method="post" id="booking-form" class="split book-layout" novalidate>
+  {{ ui.csrf() }}
+  <div class="panel stack">
+    <div class="eyebrow">01 / ОРЫН МЕН УАҚЫТ</div>
+    <label>Компьютер *
+      <select name="pc" required>
+        <option value="">Орынды таңдаңыз</option>
+        {% for p in club.pcs.values() if p.ready %}
+          <option data-zone="{{ p.zone }}" value="{{ p.id }}" {% if selected|int == p.id %}selected{% endif %}>{{ p.name }}</option>
+        {% endfor %}
+      </select>
+      {{ ui.err('pc',errors) }}
+    </label>
+    <div class="twocol">
+      {{ ui.field('date','Күні','date',form.get('date',tomorrow),errors=errors) }}
+      {{ ui.field('time','Басталу уақыты','time',form.get('time','18:00'),errors=errors) }}
+    </div>
+    <label>Тариф *
+      <select name="tariff" required>
+        <option value="">Тарифті таңдаңыз</option>
+        {% for t in club.tariffs.values() %}
+          <option data-zone="{{ t.zone }}" data-price="{{ t.price }}" data-minutes="{{ t.minutes }}" value="{{ t.id }}" {% if form.get('tariff')|int == t.id %}selected{% endif %}>{{ t.zone }} · {{ t.minutes }} мин · {{ t.price|money }}</option>
+        {% endfor %}
+      </select>
+      {{ ui.err('tariff',errors) }}
+    </label>
+    <p class="form-note">Таңдалған уақыттың бос екені броньды жіберген кезде тексеріледі.</p>
+  </div>
+  <aside class="sidecard checkout">
+    <div class="eyebrow">02 / БРОНЬ ЕСЕБІ</div>
+    <h2>Сеанс мәліметі</h2>
+    <dl aria-live="polite">
+      <div><dt>Компьютер</dt><dd id="summary-pc">Орынды таңдаңыз</dd></div>
+      <div><dt>Басталуы</dt><dd id="summary-start">Уақытты таңдаңыз</dd></div>
+      <div><dt>Аяқталуы</dt><dd id="ends">Уақытты таңдаңыз</dd></div>
+      <div><dt>Теңгеріміңіз</dt><dd>{{ club.balance(g.user.id)|money }}</dd></div>
+      <div class="total"><dt>Сеанс құны</dt><dd id="quote">Тарифті таңдаңыз</dd></div>
+    </dl>
+    <p class="form-note">Бронь жасалғанда көрсетілген сома теңгеріміңізден алынады.</p>
+    <div class="actions">{{ ui.button('Бронь жасау') }}{{ ui.link('Бас тарту',url_for('catalog.computers')) }}</div>
+    <a class="wallet-link" href="{{ url_for('player.account') }}">Теңгерімді толықтыру</a>
+  </aside>
+</form>
+{% endblock %}

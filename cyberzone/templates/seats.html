@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% block page_styles %}<link rel="stylesheet" href="{{ url_for('static',filename='floor.css') }}">{% endblock %}
+{% block title %}Бос орындар{% endblock %}
+{% block body %}
+<div class="floor-page">
+  <a class="floor-back" href="{{ url_for('catalog.club_profile',zone=zone) }}">← Клуб пен тарифтер</a>
+  <section class="zone-overview">
+    <div class="zone-identity zone-identity-{{ zone|lower }}">
+      <img src="{{ url_for('static',filename='mark.svg') }}" width="52" height="52" alt="">
+      <span class="eyebrow">CYBERZONE / ОЙЫН АЙМАҒЫ</span>
+      <h1>{{ zone }}</h1><p>{{ club.zones[zone].description }} · {{ pcs|length }} компьютер</p>
+    </div>
+    <form class="slot-picker panel" method="get" action="{{ url_for('floor.seats') }}#floor-plan">
+      <h2>Орынды броньдау</h2><p>Аймақ пен сеанс уақытын таңдаңыз.</p>
+      {% if station %}<p class="chosen-station">Таңдалған компьютер <b>{{ station.name }}</b></p><input type="hidden" name="pc" value="{{ station.id }}">{% endif %}
+      {% if station %}
+        <input type="hidden" name="zone" value="{{ zone }}">
+        <a class="floor-back" href="{{ url_for('floor.seats',zone=zone) }}">Басқа компьютерді таңдау →</a>
+      {% else %}<fieldset class="zone-tabs"><legend>Аймақ</legend>
+        {% for name in club.zones %}
+        <label><input type="radio" name="zone" value="{{ name }}" {% if name==zone %}checked{% endif %}><span>{{ name }}{% if counts %}<small>{{ counts[name].free }} бос</small>{% endif %}</span></label>
+        {% endfor %}
+      </fieldset>{% endif %}
+      <div class="slot-inputs">
+        <label>Күні<input type="date" name="date" required value="{{ day }}" min="{{ now.date() }}"></label>
+        <label>Басталуы<input type="time" name="time" required value="{{ clock }}"></label>
+        <label>Ұзақтығы<select name="minutes">{% for value in durations %}<option value="{{ value }}" {% if value==minutes %}selected{% endif %}>{{ value }} мин</option>{% endfor %}</select></label>
+      </div>
+      {% if counts %}<div class="slot-summary"><span>Тексерілген аралық</span><b>{{ counts[zone].free }} / {{ counts[zone].total }} бос · {{ plan.price|money }}</b></div>{% endif %}
+      <button class="btn primary wide" type="submit">Бос орындарды көрсету</button>
+    </form>
+  </section>
+  <section id="floor-plan">
+    <div class="zone-heading"><div><span class="eyebrow">02 / ЗАЛ КАРТАСЫ</span><h2>Компьютерді таңдаңыз</h2></div>
+      {% if counts %}<div class="floor-count"><b>{{ counts[zone].free }}</b> / {{ counts[zone].total }} бос орын</div>{% endif %}
+    </div>
+    {% if error %}{{ ui.notice(error,'error') }}
+    {% else %}
+      {% if selection_error %}{{ ui.notice(selection_error,'warning') }}{% endif %}
+      <div class="slot-strip"><strong>{{ day[8:] }}.{{ day[5:7] }} · {{ clock }} – {{ end.strftime('%H:%M') }}</strong><span>{{ minutes }} мин · {{ plan.price|money }} · UTC+5</span></div>
+      <div class="seat-key"><span>○ Бос</span><span>● Бос емес</span><span>× Жөндеуде</span></div>
+      <div class="seat-map">
+      {% for pc in pcs %}
+        {% set state = 'repair' if not pc.ready else ('busy' if pc.id in busy else 'free') %}
+        {% set label = {'free':'Бос','busy':'Бос емес','repair':'Жөндеуде'}[state] %}
+        {% if state=='free' %}
+          <a class="seat is-free" id="seat-{{ pc.id }}" href="{{ url_for('floor.seats', **dict(query, pc=pc.id)) }}#seat-{{ pc.id }}" aria-label="{{ pc.name }} · Бос">
+        {% else %}<div class="seat is-{{ state }}" id="seat-{{ pc.id }}">{% endif %}
+          {{ ui.pc_photo(pc, "seat") }}<b>{{ pc.name }}</b><small>{{ label }}</small>
+        {% if state=='free' %}</a>{% else %}</div>{% endif %}
+      {% endfor %}
+      </div>
+      {% if not counts[zone].free %}<p class="empty">Бұл аралықта бос орын жоқ. Басқа уақытты немесе аймақты таңдаңыз.</p>{% endif %}
+    {% endif %}
+  </section>
+  {% if selected %}
+  <dialog class="seat-dialog" id="seat-dialog" open aria-labelledby="dialog-title">
+    <a class="modal-close" aria-label="Жабу" href="{{ url_for('floor.seats',**query) }}#seat-{{ selected.id }}">×</a>
+    <div class="seat-dialog-grid">
+      <div class="seat-instructions">
+        <img src="{{ url_for('static',filename='mark.svg') }}" alt="" width="48" height="48">
+        <h2 id="dialog-title">{{ selected.name }} · бронь</h2>
+        <p>Таңдалған сеанстың мәліметтерін тексеріңіз.</p>
+        <ol class="booking-steps">
+          <li><span>01</span><div><b>{{ zone }} аймағы</b><small>{{ selected.name }} · {{ selected.ram }} ГБ жедел жад</small></div></li>
+          <li><span>02</span><div><b>{{ day[8:] }}.{{ day[5:7] }}.{{ day[:4] }}</b><small>{{ clock }} – {{ end.strftime('%H:%M') }}{% if end.date().isoformat()!=day %} ({{ end.strftime('%d.%m') }}){% endif %} · {{ minutes }} мин · UTC+5</small></div></li>
+          <li><span>03</span><div><b>{{ plan.price|money }}</b><small>{% if g.user and g.user.role=='player' %}Теңгеріміңіз · {{ club.balance(g.user.id)|money }}{% else %}Сеанс құны{% endif %}</small></div></li>
+        </ol>
+        {% if not g.user %}
+          <a class="btn primary wide" href="{{ url_for('floor.seats',**dict(query,pc=selected.id,signin=1)) }}">Бронь жасау үшін кіру →</a>
+        {% elif g.user.role=='player' %}
+          <form method="post" action="{{ url_for('player.booking') }}">
+            {{ ui.csrf() }}<input type="hidden" name="pc" value="{{ selected.id }}"><input type="hidden" name="tariff" value="{{ plan.id }}">
+            <input type="hidden" name="date" value="{{ day }}"><input type="hidden" name="time" value="{{ clock }}">
+            <button class="btn primary wide">Броньды растау · {{ plan.price|money }}</button>
+          </form>
+        {% else %}<p class="empty">Бронь жасау ойыншы аккаунтына қолжетімді.</p>{% endif %}
+      </div>
+      <div class="qr-side"><div class="qr-tile"><img src="{{ share_qr }}" width="186" height="186" alt="Таңдалған сеанстың QR-коды"></div>
+        <h3>{{ 'Сеанс мәліметін алу' if is_local else 'Телефоннан ашу' }}</h3>
+        <p>{{ 'Камерамен сканерлеп, компьютер атауын, уақытын және бағасын телефонға алыңыз. Броньды осы бетте растаңыз.' if is_local else 'QR-кодты телефон камерасымен сканерлеңіз. Таңдалған орын CyberZone веб-бетінде ашылады.' }}</p>
+      </div>
+    </div>
+  </dialog>
+  <script defer src="{{ url_for('static',filename='floor.js') }}"></script>
+  {% endif %}
+</div>
+{% endblock %}
