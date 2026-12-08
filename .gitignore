@@ -5,6 +5,7 @@ __pycache__/
 *.zip
 *.docx
 !docs/CyberZone-Lab6-Report-KK.docx
+!docs/CyberZone-Lab6-Report-UML-KK.docx
 
 .env
 .env.*
