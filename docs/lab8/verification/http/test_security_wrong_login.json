@@ -1,0 +1,20 @@
+[
+  {
+    "method": "POST",
+    "path": "/api/v1/auth/login",
+    "status": 401,
+    "response": {
+      "error": "credentials",
+      "message": "Пошта мен құпиясөзді тексеріңіз."
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/users/1",
+    "status": 401,
+    "response": {
+      "error": "401",
+      "message": "Жүйеге кіріңіз."
+    }
+  }
+]

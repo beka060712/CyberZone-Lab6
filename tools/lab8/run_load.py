@@ -33,6 +33,9 @@ try:
     else:
         raise RuntimeError('Lab server did not start')
     process = psutil.Process(server.pid)
+    # Windows venv python.exe can be a small launcher with the server in a child.
+    # Measure the whole owned server tree; the Locust runner is a separate sibling.
+    server_processes = [process] + process.children(recursive=True)
     for users,seconds in [(5,60),(20,120),(50,180),(100,180)]:
         prefix = OUT/f'users-{users}'
         print(f'START users={users} duration={seconds}s',flush=True)
@@ -44,12 +47,13 @@ try:
                        '--csv',str(prefix),'--csv-full-history','--html',str(prefix)+'.html','--only-summary']
             runner = subprocess.Popen(command,cwd=ROOT,stdout=output,stderr=subprocess.STDOUT,creationflags=flags)
             samples = []
-            process.cpu_percent()
+            for item in server_processes:
+                item.cpu_percent()
             while runner.poll() is None:
                 time.sleep(1)
                 samples.append({'elapsed_s':round(time.monotonic()-start,2),
-                                'cpu_percent':process.cpu_percent(),
-                                'rss_mib':round(process.memory_info().rss/1024**2,2)})
+                                'cpu_percent':round(sum(p.cpu_percent() for p in server_processes),2),
+                                'rss_mib':round(sum(p.memory_info().rss for p in server_processes)/1024**2,2)})
         with (OUT/f'users-{users}-resources.csv').open('w',newline='',encoding='utf-8') as f:
             writer=csv.DictWriter(f,fieldnames=['elapsed_s','cpu_percent','rss_mib'])
             writer.writeheader();writer.writerows(samples)
@@ -70,11 +74,15 @@ try:
         'platform':platform.platform(),'python':platform.python_version(),
         'logical_cpus':psutil.cpu_count(),'total_ram_gib':round(psutil.virtual_memory().total/1024**3,2),
         'server':'Waitress 3.0.2, 32 threads, single process, SQLite WAL',
-        'measurement':'Server process CPU (100% = one logical core), process RSS MiB',
+        'measurement':'Server process tree CPU (100% = one logical core), summed RSS MiB; excludes Locust',
+        'server_pids':[p.pid for p in server_processes],
         'workload':'Local read-only HTTP workload, 3:2:1 API/home/detail, wait 0.1-0.4 s',
         'completed_utc':datetime.now(timezone.utc).isoformat()
     },indent=2),encoding='utf-8')
 finally:
+    if server.poll() is None:
+        for child in psutil.Process(server.pid).children(recursive=True):
+            child.terminate()
     server.terminate()
     try:
         server.wait(timeout=10)

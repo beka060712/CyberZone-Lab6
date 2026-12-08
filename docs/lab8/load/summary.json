@@ -1,0 +1,54 @@
+[
+  {
+    "users": 5,
+    "duration_s": 60,
+    "exit_code": 0,
+    "requests": 1160,
+    "failures": 0,
+    "avg_ms": 3.2105256875591546,
+    "p95_ms": 5.0,
+    "rps": 19.503877043819816,
+    "cpu_mean_percent": 3.3819672131147542,
+    "cpu_max_percent": 14.1,
+    "ram_peak_mib": 61.15
+  },
+  {
+    "users": 20,
+    "duration_s": 120,
+    "exit_code": 0,
+    "requests": 9214,
+    "failures": 0,
+    "avg_ms": 4.057425201055013,
+    "p95_ms": 7.0,
+    "rps": 77.038046940504,
+    "cpu_mean_percent": 15.180165289256198,
+    "cpu_max_percent": 46.9,
+    "ram_peak_mib": 61.99
+  },
+  {
+    "users": 50,
+    "duration_s": 180,
+    "exit_code": 1,
+    "requests": 9680,
+    "failures": 6,
+    "avg_ms": 155.09219737579153,
+    "p95_ms": 90.0,
+    "rps": 53.83123569597067,
+    "cpu_mean_percent": 65.11166666666666,
+    "cpu_max_percent": 106.1,
+    "ram_peak_mib": 62.39
+  },
+  {
+    "users": 100,
+    "duration_s": 180,
+    "exit_code": 0,
+    "requests": 29006,
+    "failures": 0,
+    "avg_ms": 361.9384113453264,
+    "p95_ms": 470.0,
+    "rps": 161.6484132004899,
+    "cpu_mean_percent": 97.1,
+    "cpu_max_percent": 114.0,
+    "ram_peak_mib": 62.8
+  }
+]

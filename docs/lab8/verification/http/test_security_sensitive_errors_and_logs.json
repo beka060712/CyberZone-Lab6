@@ -1,0 +1,25 @@
+[
+  {
+    "method": "POST",
+    "path": "/api/v1/auth/login",
+    "status": 200,
+    "response": {
+      "user": {
+        "email": "player@club.test",
+        "id": 1,
+        "name": "Айдана",
+        "role": "player",
+        "zone": ""
+      }
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/wallet/topups",
+    "status": 503,
+    "response": {
+      "error": "unavailable",
+      "message": "Қызмет уақытша қолжетімсіз. Кейін қайталап көріңіз."
+    }
+  }
+]

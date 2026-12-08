@@ -1,0 +1,15 @@
+{
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.14.7",
+  "logical_cpus": 12,
+  "total_ram_gib": 15.71,
+  "server": "Waitress 3.0.2, 32 threads, single process, SQLite WAL",
+  "measurement": "Server process tree CPU (100% = one logical core), summed RSS MiB; excludes Locust",
+  "server_pids": [
+    32748,
+    10584,
+    19772
+  ],
+  "workload": "Local read-only HTTP workload, 3:2:1 API/home/detail, wait 0.1-0.4 s",
+  "completed_utc": "2026-12-08T08:43:18.013331+00:00"
+}

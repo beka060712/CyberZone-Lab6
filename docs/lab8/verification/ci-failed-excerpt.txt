@@ -1,0 +1,9 @@
+2026-12-08T08:33:20.1221998Z tests/test_ci_demo.py::test_ci_tariff_demonstration FAILED               [ 60%]
+2026-12-08T08:33:33.0510348Z _________________________ test_ci_tariff_demonstration _________________________
+2026-12-08T08:33:33.0511062Z     def test_ci_tariff_demonstration():
+2026-12-08T08:33:33.0512204Z >       assert 1500 * 2 == 2500
+2026-12-08T08:33:33.0512621Z E       assert (1500 * 2) == 2500
+2026-12-08T08:33:33.0516443Z FAILED tests/test_ci_demo.py::test_ci_tariff_demonstration - assert (1500 * 2) == 2500
+2026-12-08T08:33:33.0516972Z =================== 1 failed, 113 passed in 63.51s (0:01:03) ===================
+2026-12-08T08:33:33.1302805Z ##[group]Run python -m bandit -r cyberzone -f json -o artifacts/bandit.json
+2026-12-08T08:33:34.4046251Z Artifact lab8-quality-evidence has been successfully uploaded! Final size is 16378 bytes. Artifact ID is 16150070385

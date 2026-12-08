@@ -1,0 +1,35 @@
+........................................................................ [ 63%]
+.........................................                                [100%]
+=============================== tests coverage ================================
+_______________ coverage: platform win32, python 3.14.7-final-0 _______________
+
+Name                             Stmts   Miss  Cover
+----------------------------------------------------
+cyberzone\__init__.py              101      7    93%
+cyberzone\accounts.py               49      5    90%
+cyberzone\api.py                   109      9    92%
+cyberzone\audit.py                  16      0   100%
+cyberzone\business\__init__.py       0      0   100%
+cyberzone\business\accounts.py      51      4    92%
+cyberzone\business\base.py          31      0   100%
+cyberzone\business\bookings.py      74      6    92%
+cyberzone\business\dto.py           16      1    94%
+cyberzone\business\errors.py        25      0   100%
+cyberzone\business\ports.py         14      0   100%
+cyberzone\business\query.py         61      1    98%
+cyberzone\business\stock.py         49      3    94%
+cyberzone\business\wallet.py        31      3    90%
+cyberzone\catalog.py                29      0   100%
+cyberzone\common.py                 35      0   100%
+cyberzone\floor.py                  53      2    96%
+cyberzone\memory.py                 63      1    98%
+cyberzone\mock_data.py              36      0   100%
+cyberzone\models.py                 47      3    94%
+cyberzone\player.py                 47      0   100%
+cyberzone\services.py               12      0   100%
+cyberzone\sqlite_repository.py     126      7    94%
+cyberzone\staff.py                  94     12    87%
+----------------------------------------------------
+TOTAL                             1169     64    95%
+Coverage XML written to file docs/lab8/verification/coverage.xml
+113 passed in 74.09s (0:01:14)

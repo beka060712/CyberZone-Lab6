@@ -1,0 +1,44 @@
+[
+  {
+    "method": "POST",
+    "path": "/api/v1/auth/login",
+    "status": 200,
+    "response": {
+      "user": {
+        "email": "player@club.test",
+        "id": 1,
+        "name": "Айдана",
+        "role": "player",
+        "zone": ""
+      }
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/bookings",
+    "status": 201,
+    "response": {
+      "item": {
+        "cost": 1500,
+        "end": "2026-12-09T19:00:00",
+        "finished": null,
+        "id": 5,
+        "pc_id": 19,
+        "start": "2026-12-09T18:00:00",
+        "started": null,
+        "state": "waiting",
+        "tariff_id": 3,
+        "user_id": 1
+      }
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/bookings",
+    "status": 400,
+    "response": {
+      "error": "overlap",
+      "message": "Бұл уақытта орын бос емес. Басқа уақытты таңдаңыз."
+    }
+  }
+]

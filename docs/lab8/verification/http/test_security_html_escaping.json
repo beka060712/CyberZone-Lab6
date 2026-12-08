@@ -1,0 +1,37 @@
+[
+  {
+    "method": "POST",
+    "path": "/api/v1/auth/login",
+    "status": 200,
+    "response": {
+      "user": {
+        "email": "admin@club.test",
+        "id": 2,
+        "name": "Мирас",
+        "role": "admin",
+        "zone": ""
+      }
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/computers",
+    "status": 201,
+    "response": {
+      "item": {
+        "id": 31,
+        "name": "<img src=x onerror=alert(1)>",
+        "note": "",
+        "ram": 32,
+        "ready": true,
+        "zone": "VIP"
+      }
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/computers/31",
+    "status": 200,
+    "response": "\n<!doctype html>\n<html lang=\"kk\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <meta name=\"theme-color\" content=\"#0b0d12\">\n  <title>&lt;img "
+  }
+]

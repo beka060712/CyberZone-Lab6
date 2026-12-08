@@ -1,0 +1,23 @@
+[2026-12-08 13:34:11,514] Nurdaulet/INFO/locust.main: Starting Locust 2.48.0
+[2026-12-08 13:34:11,517] Nurdaulet/INFO/locust.main: Run time limit set to 60 seconds
+[2026-12-08 13:34:11,518] Nurdaulet/INFO/locust.runners: Ramping to 5 users at a rate of 5.00 per second
+[2026-12-08 13:34:11,518] Nurdaulet/INFO/locust.runners: All users spawned: {"ClubVisitor": 5} (5 total users)
+[2026-12-08 13:35:11,037] Nurdaulet/INFO/locust.main: --run-time limit reached, shutting down
+[2026-12-08 13:35:11,234] Nurdaulet/INFO/locust.main: Shutting down (exit code 0)
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+GET      GET API computers                                                                584     0(0.00%) |      2       1      39      2 |    9.82        0.00
+GET      GET computer detail                                                              194     0(0.00%) |      3       1      46      3 |    3.26        0.00
+GET      GET homepage                                                                     382     0(0.00%) |      3       2      47      3 |    6.42        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                      1160     0(0.00%) |      3       1      47      3 |   19.50        0.00
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+GET      GET API computers                                                                       2      3      3      3      4      4      5      5     39     39     39    584
+GET      GET computer detail                                                                     3      3      3      4      4      5      6      8     46     46     46    194
+GET      GET homepage                                                                            3      4      4      4      5      5      6      7     47     47     47    382
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                              3      3      4      4      4      5      6      6     47     47     47   1160
+

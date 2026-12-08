@@ -1,0 +1,46 @@
+[
+  {
+    "method": "POST",
+    "path": "/api/v1/auth/login",
+    "status": 200,
+    "response": {
+      "user": {
+        "email": "admin@club.test",
+        "id": 2,
+        "name": "Мирас",
+        "role": "admin",
+        "zone": ""
+      }
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/api/v1/computers/19",
+    "status": 200,
+    "response": {
+      "item": {
+        "id": 19,
+        "name": "VIP-03",
+        "note": "API integration",
+        "ram": 64,
+        "ready": true,
+        "zone": "VIP"
+      }
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/computers/19",
+    "status": 200,
+    "response": {
+      "item": {
+        "id": 19,
+        "name": "VIP-03",
+        "note": "API integration",
+        "ram": 64,
+        "ready": true,
+        "zone": "VIP"
+      }
+    }
+  }
+]

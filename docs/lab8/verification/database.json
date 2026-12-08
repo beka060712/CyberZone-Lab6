@@ -1,0 +1,79 @@
+{
+  "tables": [
+    "bookings",
+    "computers",
+    "payments",
+    "receipts",
+    "tariffs",
+    "users",
+    "zones"
+  ],
+  "foreign_keys": 1,
+  "insert_read": {
+    "id": 31,
+    "name": "LAB8-SQL-PC",
+    "zone": "VIP",
+    "ram": 32,
+    "ready": true,
+    "note": ""
+  },
+  "update_read": {
+    "id": 31,
+    "name": "LAB8-SQL-PC",
+    "zone": "VIP",
+    "ram": 64,
+    "ready": true,
+    "note": ""
+  },
+  "delete_remaining": 0,
+  "expected_error": "NOT NULL constraint failed: computers.name",
+  "rollback": {
+    "before": {
+      "id": 19,
+      "name": "VIP-03",
+      "zone": "VIP",
+      "ram": 32,
+      "ready": true,
+      "note": "Құлаққап пен микрофон бар"
+    },
+    "after": {
+      "id": 19,
+      "name": "VIP-03",
+      "zone": "VIP",
+      "ram": 32,
+      "ready": true,
+      "note": "Құлаққап пен микрофон бар"
+    },
+    "unchanged": true
+  },
+  "integrity_check": "ok",
+  "foreign_key_check": [],
+  "reopen": {
+    "computers": 30,
+    "computer_19_ram": 32
+  },
+  "sql_trace": [
+    "SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' ORDER BY name",
+    "PRAGMA foreign_keys",
+    "BEGIN IMMEDIATE",
+    "INSERT INTO computers (id,name,zone,ram,ready,note) VALUES (31,'LAB8-SQL-PC','VIP',32,1,'')",
+    "SELECT * FROM computers WHERE id=31",
+    "SELECT * FROM computers WHERE id=31",
+    "UPDATE computers SET name='LAB8-SQL-PC',zone='VIP',ram=64,ready=1,note='' WHERE id=31",
+    "SELECT * FROM computers WHERE id=31",
+    "DELETE FROM computers WHERE id=31",
+    "DELETE FROM computers WHERE id=31",
+    "COMMIT",
+    "SELECT COUNT(*) FROM computers WHERE id=31",
+    "SELECT * FROM computers WHERE id=19",
+    "BEGIN IMMEDIATE",
+    "SELECT * FROM computers WHERE id=19",
+    "UPDATE computers SET name='VIP-03',zone='VIP',ram=128,ready=1,note='Құлаққап пен микрофон бар' WHERE id=19",
+    "INSERT INTO computers(zone,ram) VALUES ('VIP',32)",
+    "ROLLBACK",
+    "SELECT * FROM computers WHERE id=19",
+    "SELECT * FROM computers WHERE id=19",
+    "PRAGMA integrity_check",
+    "PRAGMA foreign_key_check"
+  ]
+}

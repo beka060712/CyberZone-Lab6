@@ -1,0 +1,34 @@
+[
+  {
+    "method": "POST",
+    "path": "/api/v1/auth/login",
+    "status": 200,
+    "response": {
+      "user": {
+        "email": "admin@club.test",
+        "id": 2,
+        "name": "Мирас",
+        "role": "admin",
+        "zone": ""
+      }
+    }
+  },
+  {
+    "method": "DELETE",
+    "path": "/api/v1/computers/19",
+    "status": 400,
+    "response": {
+      "error": "400",
+      "message": "Пішінді қайта ашып, әрекетті қайталаңыз."
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/api/v1/computers/19",
+    "status": 400,
+    "response": {
+      "error": "400",
+      "message": "Пішінді қайта ашып, әрекетті қайталаңыз."
+    }
+  }
+]

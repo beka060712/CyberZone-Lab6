@@ -1,0 +1,5 @@
+2026-12-08T08:35:46.8529723Z tests/test_ci_demo.py::test_ci_tariff_demonstration PASSED               [ 60%]
+2026-12-08T08:35:57.9298061Z ============================= 114 passed in 57.55s =============================
+2026-12-08T08:35:58.3413926Z ##[group]Run git archive --format=zip --output=artifacts/CyberZone-Lab8.zip HEAD
+2026-12-08T08:35:58.3414290Z git archive --format=zip --output=artifacts/CyberZone-Lab8.zip HEAD
+2026-12-08T08:36:00.4173406Z Artifact lab8-quality-evidence has been successfully uploaded! Final size is 6101484 bytes. Artifact ID is 16149182864

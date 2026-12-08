@@ -1,0 +1,31 @@
+[main]	INFO	profile include tests: None
+[main]	INFO	profile exclude tests: None
+[main]	INFO	cli include tests: None
+[main]	INFO	cli exclude tests: None
+[manager]	WARNING	Test in comment: validation is not a test name or id, ignoring
+[manager]	WARNING	Test in comment: message is not a test name or id, ignoring
+[manager]	WARNING	Test in comment: not is not a test name or id, ignoring
+[manager]	WARNING	Test in comment: a is not a test name or id, ignoring
+[manager]	WARNING	Test in comment: credential is not a test name or id, ignoring
+[tester]	WARNING	nosec encountered (B105), but no failed test on file cyberzone\business\accounts.py:20
+[manager]	WARNING	Test in comment: hostname is not a test name or id, ignoring
+[manager]	WARNING	Test in comment: classification is not a test name or id, ignoring
+[manager]	WARNING	Test in comment: for is not a test name or id, ignoring
+[manager]	WARNING	Test in comment: QR is not a test name or id, ignoring
+[manager]	WARNING	Test in comment: content is not a test name or id, ignoring
+[manager]	WARNING	Test in comment: not is not a test name or id, ignoring
+[manager]	WARNING	Test in comment: a is not a test name or id, ignoring
+[manager]	WARNING	Test in comment: socket is not a test name or id, ignoring
+[manager]	WARNING	Test in comment: bind is not a test name or id, ignoring
+[tester]	WARNING	nosec encountered (B104), but no failed test on file cyberzone\floor.py:70
+[tester]	WARNING	nosec encountered (B104), but no failed test on file cyberzone\floor.py:71
+[tester]	WARNING	nosec encountered (B104), but no failed test on file cyberzone\floor.py:72
+[tester]	WARNING	nosec encountered (B608), but no failed test on file cyberzone\sqlite_repository.py:43
+[tester]	WARNING	nosec encountered (B608), but no failed test on file cyberzone\sqlite_repository.py:43
+[tester]	WARNING	nosec encountered (B608), but no failed test on file cyberzone\sqlite_repository.py:43
+[tester]	WARNING	nosec encountered (B608), but no failed test on file cyberzone\sqlite_repository.py:45
+[tester]	WARNING	nosec encountered (B608), but no failed test on file cyberzone\sqlite_repository.py:45
+[tester]	WARNING	nosec encountered (B608), but no failed test on file cyberzone\sqlite_repository.py:45
+[tester]	WARNING	nosec encountered (B608), but no failed test on file cyberzone\sqlite_repository.py:46
+[tester]	WARNING	nosec encountered (B608), but no failed test on file cyberzone\sqlite_repository.py:46
+[json]	INFO	JSON output written to file: docs/lab8/verification/bandit.json

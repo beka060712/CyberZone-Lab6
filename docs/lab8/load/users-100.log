@@ -1,0 +1,44 @@
+[2026-12-08 13:40:16,863] Nurdaulet/INFO/locust.main: Starting Locust 2.48.0
+[2026-12-08 13:40:16,869] Nurdaulet/INFO/locust.main: Run time limit set to 180 seconds
+[2026-12-08 13:40:16,871] Nurdaulet/INFO/locust.runners: Ramping to 100 users at a rate of 100.00 per second
+[2026-12-08 13:40:16,882] Nurdaulet/INFO/locust.runners: All users spawned: {"ClubVisitor": 100} (100 total users)
+[2026-12-08 13:43:15,435] Nurdaulet/INFO/locust.main: --run-time limit reached, shutting down
+[2026-12-08 13:43:16,466] Nurdaulet/INFO/locust.main: Shutting down (exit code 0)
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+GET      GET API computers                                                              14417     0(0.00%) |    360     123  179329    340 |   80.34        0.00
+GET      GET computer detail                                                             4797     0(0.00%) |    385     155  179331    340 |   26.73        0.00
+GET      GET homepage                                                                    9792     0(0.00%) |    352     120    1055    340 |   54.57        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                     29006     0(0.00%) |    361     120  179331    340 |  161.65        0.00
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+GET      GET API computers                                                                     340    360    370    380    420    460    530    580    900   1000 179000  14417
+GET      GET computer detail                                                                   340    360    370    380    420    460    520    580    890 179000 179000   4797
+GET      GET homepage                                                                          340    360    380    390    420    470    540    600    970   1055   1055   9792
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                            340    360    370    380    420    470    530    590    910   1100 179000  29006
+
+Traceback (most recent call last):
+  File "src/gevent/greenlet.py", line 912, in gevent._gevent_cgreenlet.Greenlet.run
+  File "C:\Users\akk77\OneDrive\Desktop\CyberZone-Lab6\.venv\Lib\site-packages\locust\stats.py", line 1176, in stats_writer
+    self._write_data_rows(now)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "C:\Users\akk77\OneDrive\Desktop\CyberZone-Lab6\.venv\Lib\site-packages\locust\stats.py", line 1190, in _write_data_rows
+    self.requests_csv_filehandle.seek(self.requests_csv_data_start)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: I/O operation on closed file.
+2026-12-08T08:43:16Z <Greenlet at 0x27afb125d00: <bound method StatsCSVFileWriter.stats_writer of <locust.stats.StatsCSVFileWriter object at 0x0000027AFB0E5A90>>> failed with ValueError
+
+[2026-12-08 13:43:16,487] Nurdaulet/CRITICAL/locust.main: Unhandled exception in greenlet: <Greenlet at 0x27afb125d00: <bound method StatsCSVFileWriter.stats_writer of <locust.stats.StatsCSVFileWriter object at 0x0000027AFB0E5A90>>>
+Traceback (most recent call last):
+  File "src/gevent/greenlet.py", line 912, in gevent._gevent_cgreenlet.Greenlet.run
+  File "C:\Users\akk77\OneDrive\Desktop\CyberZone-Lab6\.venv\Lib\site-packages\locust\stats.py", line 1176, in stats_writer
+    self._write_data_rows(now)
+    ^^^^^^^
+  File "C:\Users\akk77\OneDrive\Desktop\CyberZone-Lab6\.venv\Lib\site-packages\locust\stats.py", line 1190, in _write_data_rows
+    self.requests_csv_filehandle.seek(self.requests_csv_data_start)
+    ^^^^^^^^^^^^^^^
+ValueError: I/O operation on closed file.

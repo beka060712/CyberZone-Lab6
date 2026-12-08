@@ -1,0 +1,32 @@
+[
+{
+  "label": "fixed",
+  "id": 48020860479,
+  "head_sha": "620b542cab4538935f4115eab5a8a0176a44bc19",
+  "branch": "codex/lab8-ci-demo",
+  "status": "completed",
+  "conclusion": "success",
+  "html_url": "https://github.com/beka060712/CyberZone-Lab6/actions/runs/48020860479",
+  "timestamp_note": "See linked GitHub run for timestamps"
+},
+  {
+    "label": "failed",
+    "id": 48020465701,
+    "head_sha": "06fcd8e944e88b03695697fb5b249f6bf302f98d",
+    "branch": "codex/lab8-ci-demo",
+    "status": "completed",
+    "conclusion": "failure",
+    "html_url": "https://github.com/beka060712/CyberZone-Lab6/actions/runs/48020465701",
+    "created_at": "2026-12-08T08:31:56Z"
+  },
+  {
+    "label": "main",
+    "id": 48020407648,
+    "head_sha": "aa399031a5191e97aa6ecb3ce8881471d530bd1a",
+    "branch": "main",
+    "status": "completed",
+    "conclusion": "success",
+    "html_url": "https://github.com/beka060712/CyberZone-Lab6/actions/runs/48020407648",
+    "created_at": "2026-12-08T08:31:35Z"
+  }
+]

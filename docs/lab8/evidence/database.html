@@ -1,0 +1,15 @@
+<!doctype html><html lang="kk"><meta charset="utf-8"><title>SQLite: CRUD және транзакцияны кері қайтару</title>
+    <style>*{box-sizing:border-box}body{margin:0;background:#eef1f4;color:#16283b;font:20px Arial,sans-serif}
+    main{margin:24px auto;padding:30px;background:white;max-width:1160px;border:1px solid #d5dce3}
+    h1{font-size:30px;margin:8px 0 20px}h2{font-size:23px}p{line-height:1.4}.label{font-size:15px;color:#53657a}
+    table{width:100%;border-collapse:collapse;font-size:18px}td,th{padding:12px;border:1px solid #d5dce3;text-align:left;vertical-align:top}
+    th{background:#e8eef5}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:17px Consolas,monospace;padding:18px;background:#f4f6f8}
+    .ok{color:#156640}.big{font-size:28px;font-weight:bold}</style><main><div class="label">CyberZone Lab 8 — нақты нәтижелерді қарау беті</div><h1>SQLite: CRUD және транзакцияны кері қайтару</h1><table><tr><th>Қадам</th><th>Нақты нәтиже</th></tr><tr><td>Кестелер</td><td>bookings, computers, payments, receipts, tariffs, users, zones</td></tr><tr><td>Foreign keys</td><td>1</td></tr><tr><td>INSERT → SELECT</td><td>id=31, ram=32</td></tr><tr><td>UPDATE → SELECT</td><td>ram=64</td></tr><tr><td>DELETE → COUNT</td><td>0</td></tr><tr><td>Әдейі NOT NULL қатесі</td><td>NOT NULL constraint failed: computers.name</td></tr><tr><td>ROLLBACK: өзгеріске дейін / кейін</td><td>RAM 32 / 32; unchanged=True</td></tr><tr><td>Тұтастық тексеруі</td><td>integrity_check=ok; foreign_key_check=[]</td></tr><tr><td>Қайта ашу</td><td>{&#x27;computers&#x27;: 30, &#x27;computer_19_ram&#x27;: 32}</td></tr></table><h2>Нақты SQL trace үзіндісі</h2><pre>BEGIN IMMEDIATE
+SELECT * FROM computers WHERE id=19
+UPDATE computers SET name=&#x27;VIP-03&#x27;,zone=&#x27;VIP&#x27;,ram=128,ready=1,note=&#x27;Құлаққап пен микрофон бар&#x27; WHERE id=19
+INSERT INTO computers(zone,ram) VALUES (&#x27;VIP&#x27;,32)
+ROLLBACK
+SELECT * FROM computers WHERE id=19
+SELECT * FROM computers WHERE id=19
+PRAGMA integrity_check
+PRAGMA foreign_key_check</pre><p class="label">Дереккөз: verification/database.json, tools/lab8/database_evidence.py. Бұл бет сақталған құрал нәтижелерінен жасалды; Postman немесе терминал интерфейсі емес.</p></main></html>

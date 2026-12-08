@@ -1,0 +1,5 @@
+2026-12-08T08:33:36.0115506Z ============================= 113 passed in 59.68s =============================
+2026-12-08T08:33:36.1079285Z ##[group]Run python -m bandit -r cyberzone -f json -o artifacts/bandit.json
+2026-12-08T08:33:36.3626103Z ##[group]Run git archive --format=zip --output=artifacts/CyberZone-Lab8.zip HEAD
+2026-12-08T08:33:36.3626825Z git archive --format=zip --output=artifacts/CyberZone-Lab8.zip HEAD
+2026-12-08T08:33:37.6055502Z Artifact lab8-quality-evidence has been successfully uploaded! Final size is 6101279 bytes. Artifact ID is 16150025779

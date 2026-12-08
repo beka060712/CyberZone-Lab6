@@ -1,0 +1,252 @@
+[
+  {
+    "method": "GET",
+    "path": "/api/v1/computers",
+    "status": 200,
+    "response": {
+      "count": 30,
+      "items": [
+        {
+          "id": 25,
+          "name": "Bootcamp-01",
+          "note": "",
+          "ram": 64,
+          "ready": true,
+          "zone": "Bootcamp"
+        },
+        {
+          "id": 26,
+          "name": "Bootcamp-02",
+          "note": "",
+          "ram": 64,
+          "ready": true,
+          "zone": "Bootcamp"
+        },
+        {
+          "id": 27,
+          "name": "Bootcamp-03",
+          "note": "Құлаққап пен микрофон бар",
+          "ram": 64,
+          "ready": true,
+          "zone": "Bootcamp"
+        },
+        {
+          "id": 28,
+          "name": "Bootcamp-04",
+          "note": "",
+          "ram": 64,
+          "ready": true,
+          "zone": "Bootcamp"
+        },
+        {
+          "id": 29,
+          "name": "Bootcamp-05",
+          "note": "",
+          "ram": 64,
+          "ready": true,
+          "zone": "Bootcamp"
+        },
+        {
+          "id": 30,
+          "name": "Bootcamp-06",
+          "note": "Құлаққап пен микрофон бар",
+          "ram": 64,
+          "ready": false,
+          "zone": "Bootcamp"
+        },
+        {
+          "id": 1,
+          "name": "Standard-01",
+          "note": "",
+          "ram": 16,
+          "ready": true,
+          "zone": "Standard"
+        },
+        {
+          "id": 2,
+          "name": "Standard-02",
+          "note": "",
+          "ram": 16,
+          "ready": true,
+          "zone": "Standard"
+        },
+        {
+          "id": 3,
+          "name": "Standard-03",
+          "note": "Құлаққап пен микрофон бар",
+          "ram": 16,
+          "ready": true,
+          "zone": "Standard"
+        },
+        {
+          "id": 4,
+          "name": "Standard-04",
+          "note": "",
+          "ram": 16,
+          "ready": true,
+          "zone": "Standard"
+        },
+        {
+          "id": 5,
+          "name": "Standard-05",
+          "note": "",
+          "ram": 16,
+          "ready": true,
+          "zone": "Standard"
+        },
+        {
+          "id": 6,
+          "name": "Standard-06",
+          "note": "Құлаққап пен микрофон бар",
+          "ram": 16,
+          "ready": true,
+          "zone": "Standard"
+        },
+        {
+          "id": 7,
+          "name": "Standard-07",
+          "note": "",
+          "ram": 16,
+          "ready": true,
+          "zone": "Standard"
+        },
+        {
+          "id": 8,
+          "name": "Standard-08",
+          "note": "",
+          "ram": 16,
+          "ready": true,
+          "zone": "Standard"
+        },
+        {
+          "id": 9,
+          "name": "Standard-09",
+          "note": "Құлаққап пен микрофон бар",
+          "ram": 16,
+          "ready": true,
+          "zone": "Standard"
+        },
+        {
+          "id": 10,
+          "name": "Standard-10",
+          "note": "",
+          "ram": 16,
+          "ready": true,
+          "zone": "Standard"
+        },
+        {
+          "id": 11,
+          "name": "Standard-11",
+          "note": "",
+          "ram": 16,
+          "ready": true,
+          "zone": "Standard"
+        },
+        {
+          "id": 12,
+          "name": "Standard-12",
+          "note": "Құлаққап пен микрофон бар",
+          "ram": 16,
+          "ready": true,
+          "zone": "Standard"
+        },
+        {
+          "id": 13,
+          "name": "Standard-13",
+          "note": "",
+          "ram": 16,
+          "ready": true,
+          "zone": "Standard"
+        },
+        {
+          "id": 14,
+          "name": "Standard-14",
+          "note": "",
+          "ram": 16,
+          "ready": true,
+          "zone": "Standard"
+        },
+        {
+          "id": 15,
+          "name": "Standard-15",
+          "note": "Құлаққап пен микрофон бар",
+          "ram": 16,
+          "ready": true,
+          "zone": "Standard"
+        },
+        {
+          "id": 16,
+          "name": "Standard-16",
+          "note": "",
+          "ram": 16,
+          "ready": false,
+          "zone": "Standard"
+        },
+        {
+          "id": 17,
+          "name": "VIP-01",
+          "note": "",
+          "ram": 32,
+          "ready": true,
+          "zone": "VIP"
+        },
+        {
+          "id": 18,
+          "name": "VIP-02",
+          "note": "",
+          "ram": 32,
+          "ready": true,
+          "zone": "VIP"
+        },
+        {
+          "id": 19,
+          "name": "VIP-03",
+          "note": "Құлаққап пен микрофон бар",
+          "ram": 32,
+          "ready": true,
+          "zone": "VIP"
+        },
+        {
+          "id": 20,
+          "name": "VIP-04",
+          "note": "",
+          "ram": 32,
+          "ready": true,
+          "zone": "VIP"
+        },
+        {
+          "id": 21,
+          "name": "VIP-05",
+          "note": "",
+          "ram": 32,
+          "ready": true,
+          "zone": "VIP"
+        },
+        {
+          "id": 22,
+          "name": "VIP-06",
+          "note": "Құлаққап пен микрофон бар",
+          "ram": 32,
+          "ready": true,
+          "zone": "VIP"
+        },
+        {
+          "id": 23,
+          "name": "VIP-07",
+          "note": "",
+          "ram": 32,
+          "ready": true,
+          "zone": "VIP"
+        },
+        {
+          "id": 24,
+          "name": "VIP-08",
+          "note": "",
+          "ram": 32,
+          "ready": false,
+          "zone": "VIP"
+        }
+      ]
+    }
+  }
+]

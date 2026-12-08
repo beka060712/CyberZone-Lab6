@@ -1,26 +1,40 @@
-# CyberZone · №6 зертханалық жұмыс
+# CyberZone — №8 зертханалық жұмыс
 
 [GitHub репозиторийі](https://github.com/beka060712/CyberZone-Lab6)
 
-CyberZone компьютер клубында ойыншы орын броньдайды, әкімші жабдық пен сеанстарды басқарады, басшы түсім мен жүктемені қарайды. Бұл нұсқа №5 жұмыстағы интерфейсті жалғастырады. Бастапқы Git ревизиясы — `cb1c804`. Клиенттік мәтіндер қазақша.
+Компьютер клубын басқару жүйесі: Flask, REST API, тұрақты SQLite сақтау, интеграциялық және қауіпсіздік тесттері, Locust және GitHub Actions. Бастапқы CyberZone-Lab6 жобасының атауы сақталды.
 
-## Есеп және тексерілген нұсқа
+## Есеп және дәлелдер
 
-[Қазақ тіліндегі зертханалық есепті жүктеу (Word)](docs/CyberZone-Lab6-Report-Database-UML-KK.docx). Есепте архитектура, UML класс диаграммасы, деректерді сақтау, SQLite кестелері мен жасау қадамдары, бизнес-логика, интерфейс суреттері, тест нәтижелері және GitHub сілтемесі жеке бөлімдерге бөлінген. [UML диаграммасы (PNG)](docs/diagrams/08-uml-classes-report.png), [векторлық нұсқа (SVG)](docs/diagrams/08-uml-classes-report.svg).
+[Толық қазақша Word есебі](docs/CyberZone-Lab8-Report-KK.docx) — Садирбай Нұрдәулет Махсатұлы. Есепте 12 негізгі бөлім, UML, дерекқорды жасау қадамдары, барлық сынақтардың нәтижелері, графиктер және интерфейс скриншоттары бар.
 
-08.12.2026 күні толық тест жинағы қайта орындалды: **80 тест сәтті өтті**, қате және өткізіп жіберілген тест жоқ. Нәтижелері: [терминал журналы](docs/verification/publish-test-run.txt) және [JUnit XML](docs/verification/publish-pytest-results.xml).
+- [№8 нәтижелері мен суреттері](docs/lab8/)
+- [Нақты HTTP жауаптары](docs/lab8/verification/http/), [SQLite CRUD/rollback](docs/lab8/verification/database.json)
+- [113 тесттің журналы](docs/lab8/verification/all-tests.txt), [JUnit](docs/lab8/verification/all-tests.xml), [Bandit](docs/lab8/verification/bandit.json)
+- [Locust өлшемдері](docs/lab8/load/summary.json), [CSV және HTML есептері](docs/lab8/load/)
+- [GitHub Actions](https://github.com/beka060712/CyberZone-Lab6/actions), [қате/түзету дәлелі](docs/lab8/verification/ci-runs.json)
+- [Бұрынғы №6 есебі](docs/CyberZone-Lab6-Report-Database-UML-KK.docx) — тарихи нұсқа; онда сипатталған жадтағы сақтау №8-де SQLite-ке ауысты.
 
-## Дерекқор жасауға арналған оқу үлгісі
-
-Веб-қолданба әлі `MemoryRepository` пайдаланады. [SQL схемасы](docs/database/schema.sql) мен [Python үлгісі](docs/database/create_demo.py) — есеп үшін дайындалған жеке SQLite демонстрациясы; олар Flask қолданбасына тұрақты дерекқор адаптерін қоспайды.
-
-Тәуелділіктер орнатылғаннан кейін жоба бумасында орындаңыз:
+## №8 сынақтарын қайталау
 
 ```powershell
-.\.venv\Scripts\python.exe docs/database/create_demo.py
+.\.venv\Scripts\python.exe -m pip install -r requirements-lab8.txt
+.\.venv\Scripts\python.exe -m playwright install chromium
+.\.venv\Scripts\python.exe -m pytest -q --junitxml=artifacts/pytest.xml --cov=cyberzone --lab8-evidence=artifacts/http
+.\.venv\Scripts\python.exe -m bandit -r cyberzone
+.\.venv\Scripts\python.exe tools/lab8/database_evidence.py
+.\.venv\Scripts\python.exe tools/lab8/run_load.py
 ```
 
-Бұл команда `instance/cyberzone-demo.sqlite3` файлын жасайды. Бұрынғы файлды алмастырмайды: қайталау үшін `--output instance/cyberzone-demo-2.sqlite3` арқылы жаңа атау беріңіз. Үлгі жеті кестені, бір бронь мен екі төлемді жасайды; қалдық — 4 500 ₸. Мәліметтердің файлда сақталуы, сыртқы кілт, қайталанған төлем және транзакцияны кері қайтару тексеріледі. [Тексеру нәтижелері](docs/verification/database-demo-results.json).
+Locust тек `127.0.0.1:5088` оқу серверін тексереді. 5/20/50/100 пайдаланушы 60/120/180/180 секунд орындалады. CPU/RAM сервер процесс ағашынан өлшенеді; генератор бөлек есептеледі. 50 пайдаланушыда 6 Windows 10053 қосылым қатесі болды; 100 пайдаланушыда 0 қате, орташа жауап 361.94 мс. Бұл localhost нәтижесі, production өнімділігінің кепілдігі емес.
+
+CI push және pull_request кезінде pytest, Bandit және ZIP жинақтау орындайды. Әдейі қате және түзету `codex/lab8-ci-demo` тармағында сақталған; main-да әдейі сәтсіз тест жоқ. Автоматты production deploy қосылмаған.
+
+## REST API және дерекқор
+
+`GET /api/v1/csrf` токен береді. Session cookie және `X-CSRF-Token` өзгерту сұраныстарына қажет; кіргеннен кейін жаңа токен алынады. `POST /api/v1/auth/login`, `/users`, `/bookings`, `/wallet/topups`; `GET /api/v1/computers`, `/computers/<id>`, `/users/<id>` және `/bookings/<id>` бар. Компьютерге POST/PUT/DELETE — әкімшіге ғана. GET=200, POST=201, PUT=200, DELETE=204; қате енгізу=400, кірусіз=401, рөл шектеуі=403, жоқ ID=404.
+
+Алғашқы іске қосу `cyberzone/schema.sql` арқылы 7 кесте жасайды: zones, users, computers, tariffs, bookings, payments, receipts. Әдепкі файл — `instance/cyberzone.sqlite3`; `CYBERZONE_DB` арқылы ауыстырылады. Қайта ашқанда база сақталады. Жұмыс базасы Git-ке қосылмайды. `docs/database/create_demo.py` — бұрынғы жеке оқу үлгісі; нақты қолданба `cyberzone/sqlite_repository.py` пайдаланады.
 
 ## Іске қосу
 
@@ -68,19 +82,19 @@ Flask маршруты форманы оқып, типтелген пәрмен 
 
 `Booking.blocks` интервалы екі жақтан қабаттасқан жазбаны табады. Бір сеанстың соңына келесісінің басы дәл келсе, орын қолжетімді. Жөндеудегі ДК, өткен уақыт, басқа аймақтың тарифі және жеткіліксіз теңгерім броньды тоқтатады. Төлем кезінде броньның бекітілген бағасы алынады. Төлем өтпесе, бронь да, баланс жазбасы да сақталмайды. Бір толықтыру формасын қайталап жібергенде ақша бір рет қана түседі. Ойыншы тек өз тарихын ашады. Жабдық пен сеансты әкімші басқарады. Басшы тек оқиды.
 
-`MemoryRepository` алты модельді жадта ұстайды. Оның `atomic()` блогы өзгерістерді бір құлыппен қорғайды және қате кезінде алдыңғы күйді қайтарады. Қолданба бір сервер процесіне есептелген. Қайта іске қосқанда сынақ жинағы қалпына келеді. Құпия деректер журналға түспейді. Операция коды, уақыт, деңгей, кезең және шақырудың бірегей нөмірі `instance/events.log` файлына жазылады. Тесттен алынған мысал — `docs/verification/events-example.log`.
+`SQLiteRepository` жеті кестені файлда сақтайды. `atomic()` сыртқы BEGIN IMMEDIATE және кірістірілген SAVEPOINT арқылы өзгерістерді бірге сақтайды немесе кері қайтарады. Қолданба бір сервер процесіне есептелген. Қайта іске қосқанда пайдаланушы өзгерістері сақталады. `MemoryRepository` бұрынғы оқшауланған тесттер үшін қалдырылды. Құпия деректер журналға түспейді. Операция коды, уақыт, деңгей, кезең және шақырудың бірегей нөмірі `instance/events.log` файлына жазылады. Тесттен алынған мысал — `docs/verification/events-example.log`.
 
 ## Тестілеу
 
 ```powershell
 .\.venv\Scripts\python.exe -m pytest -q tests/unit
 .\.venv\Scripts\python.exe -m pytest -q tests/integration
-.\.venv\Scripts\python.exe -m pip install -r requirements-browser.txt
+.\.venv\Scripts\python.exe -m pip install -r requirements-lab8.txt
 .\.venv\Scripts\python.exe -m playwright install chromium
 .\.venv\Scripts\python.exe -m pytest -q
 ```
 
-24 модульдік тест Flask серверін ашпай орындалады. 10 интеграциялық тест HTTP сұрауын сервис пен репозиторийге дейін өткізеді. №5 жұмысынан қалған 46 регрессиялық тексеру де жалпы жинаққа кіреді. Толық нәтижелер `docs/verification` бумасында. Браузерлік фикстура орнатылған Chrome немесе Edge браузерін, болмаса Playwright Chromium қолданады. Скриншоттарды қайта алу үшін толық pytest командасына `--screens docs/screens` қосыңыз.
+Толық жинақ: **113 тест** (80 бұрынғы және 33 жаңа №8 тесті), 0 failed, 0 skipped. Жолдар қамтылуы — **94.53%**. 24 модульдік тест Flask серверін ашпай орындалады. 10 интеграциялық тест HTTP сұрауын сервис пен репозиторийге дейін өткізеді. №5 жұмысынан қалған 46 регрессиялық тексеру де жалпы жинаққа кіреді. Толық нәтижелер `docs/verification` бумасында. Браузерлік фикстура орнатылған Chrome немесе Edge браузерін, болмаса Playwright Chromium қолданады. Скриншоттарды қайта алу үшін толық pytest командасына `--screens docs/screens` қосыңыз.
 
 ## Қорғауда көрсету
 
@@ -91,7 +105,7 @@ Flask маршруты форманы оқып, типтелген пәрмен 
 5. Әкімші ретінде жаңа компьютер қосып, жадын өзгертіңіз. Бронь тарихы жоқ жаңа ДК-ні жоюға болады.
 6. Басшы панелінен бүгінгі және айлық түсімді салыстырыңыз. Журналдағы операция нөмірі арқылы оның басталуын және нәтижесін табыңыз.
 
-Mermaid кодтары мен суреттер `docs/diagrams` бумасында. `.mmd` мәтінін diagrams.net қолданбасындағы Arrange → Insert → Advanced → Mermaid терезесіне қоюға болады. Қорғау сұрақтары `docs/defense.md` файлында. Келесі кезеңде SQLite адаптері осы Repository контрактын жүзеге асырады. Ақша мен бронь бір SQL транзакциясына кіреді. Осы жұмыста тұрақты дерекқор қосылмаған.
+Mermaid кодтары мен суреттер `docs/diagrams` бумасында. `.mmd` мәтінін diagrams.net қолданбасындағы Arrange → Insert → Advanced → Mermaid терезесіне қоюға болады. Қорғау сұрақтары `docs/defense.md` файлында. №8 нұсқасында SQLite адаптері Repository контрактын жүзеге асырады. Ақша мен бронь бір SQL транзакциясына кіреді. Нақты схема — `cyberzone/schema.sql`; тұрақты база — `instance/cyberzone.sqlite3`.
 
 Standard, Bootcamp және ДК суреттерінің [дереккөзі — Pexels](https://www.pexels.com/license/). VIP интерьері №5 жобасындағы иллюстрация.
 
